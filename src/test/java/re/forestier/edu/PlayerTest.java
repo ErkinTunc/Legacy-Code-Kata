@@ -7,7 +7,6 @@ import re.forestier.edu.rpg.Player;
 
 import re.forestier.edu.rpg.Item;
 
-// fail() fucntion
 import static org.junit.jupiter.api.Assertions.*;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.*;
@@ -114,6 +113,16 @@ public class PlayerTest {
         startingItems.add(new Item("Magic Bow"));
 
         assertTrue(player.getInventory().isEmpty());
+    }
+
+    @Test
+    void testHasItemReturnsFalseForDifferentItem() {
+        Item ring = new Item("Lookout Ring");
+        player1.addItem(ring);
+
+        boolean hasMagicBow = player1.hasItem("Magic Bow");
+
+        assertFalse(hasMagicBow);
     }
 
     // ----------- Sell Item Tests -----------
@@ -251,7 +260,8 @@ public class PlayerTest {
     // because we have acces to that.
 
     // Level 1: XP < 10
-    // ----------- Retrieve Level Tests -----------
+    
+    // ----------- XP and Level Tests -----------
 
     private void checkLevel(int xpToAdd, int expectedLevel) {
         UpdatePlayer.addXp(player1, xpToAdd);
