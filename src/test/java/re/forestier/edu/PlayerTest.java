@@ -54,8 +54,8 @@ public class PlayerTest {
     }
 
     @Test
-    void testInventory() {
-        assertThat(player1.inventory.isEmpty(), is(true));
+    void testInventoryInitiallyEmpty() {
+        assertTrue(player1.inventory.isEmpty());
     }
 
     @Test
@@ -89,6 +89,19 @@ public class PlayerTest {
         assertFalse(dwarf.addItem(staff)); // 8.8 kg > 8.0 kg
 
         assertThat(dwarf.inventory.size(), is(3));
+    }
+
+    @Test
+    void testInventoryCannotBeModifiedDirectly() {
+        Item ring = new Item("Lookout Ring");
+
+        assertTrue(player1.addItem(ring));
+
+        assertThrows(UnsupportedOperationException.class, () -> {
+            player1.getInventory().clear();
+        });
+
+        assertTrue(player1.hasItem("Lookout Ring"));
     }
 
     // ----------- Carry Capacity Tests -----------
