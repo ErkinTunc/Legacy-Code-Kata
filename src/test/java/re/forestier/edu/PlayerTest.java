@@ -55,7 +55,7 @@ public class PlayerTest {
 
     @Test
     void testInventoryInitiallyEmpty() {
-        assertTrue(player1.inventory.isEmpty());
+        assertTrue(player1.getInventory().isEmpty());
     }
 
     @Test
@@ -74,7 +74,7 @@ public class PlayerTest {
         Item ring = new Item("Lookout Ring");
 
         assertTrue(player1.addItem(ring));
-        assertThat(player1.inventory.size(), is(1));
+        assertThat(player1.getInventory().size(), is(1));
     }
 
     @Test
@@ -88,7 +88,7 @@ public class PlayerTest {
 
         assertFalse(dwarf.addItem(staff)); // 8.8 kg > 8.0 kg
 
-        assertThat(dwarf.inventory.size(), is(3));
+        assertThat(dwarf.getInventory().size(), is(3));
     }
 
     @Test

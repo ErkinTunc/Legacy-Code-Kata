@@ -57,7 +57,7 @@ public class Affichage {
     private static String formatInventory(Player player) {
         StringBuilder result = new StringBuilder("\n\nInventaire :");
 
-        for (Item item : player.inventory) {
+        for (Item item : player.getInventory()) {
             result.append("\n   ")
                     .append(item.getName())
                     .append(" : ")

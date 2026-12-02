@@ -162,7 +162,7 @@ public class UpdatePlayerTest {
         assertThat(player1.getXp(), is(10));
         assertThat(player1.getLevel(), is(2));
         assertThat(result, is(true));
-        assertThat(player1.inventory.size(), is(1)); // Add a random item
+        assertThat(player1.getInventory().size(), is(1)); // Add a random item
 
         assertThat(player1.abilities.get("INT"), is(2));
         assertThat(player1.abilities.get("CHA"), is(3));
@@ -185,7 +185,7 @@ public class UpdatePlayerTest {
 
         assertThat(result, is(true));
         assertThat(adventurer.getLevel(), is(4));
-        assertThat(adventurer.inventory.size(), is(1));
+        assertThat(adventurer.getInventory().size(), is(1));
 
         assertThat(adventurer.abilities,
                 is(Map.of(

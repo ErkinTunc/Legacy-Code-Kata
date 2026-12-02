@@ -1,31 +1,44 @@
+
 package re.forestier.edu;
 
-import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
 import re.forestier.edu.rpg.Affichage;
-import re.forestier.edu.rpg.UpdatePlayer;
 import re.forestier.edu.rpg.Player;
+import re.forestier.edu.rpg.UpdatePlayer;
 
 import java.util.ArrayList;
 
 import static org.approvaltests.Approvals.verify;
-import static org.hamcrest.MatcherAssert.assertThat;
-import static org.hamcrest.Matchers.is;
-import static org.junit.jupiter.api.Assertions.fail;
 
 public class GlobalTest {
 
-    // --- Golden Master Testing Method ---
+    private Player player1;
+
+    @BeforeEach
+    void setUp() {
+        player1 = new Player(
+                "Florian",
+                "Gnognak le Barbare",
+                "ADVENTURER",
+                200,
+                new ArrayList<>());
+    }
+
+    // ----------- Golden Master Test -----------
 
     @Test
     void testAffichageBase() {
-        Player player1 = new Player(
-                "Florian", "Gnognak le Barbare",
-                "ADVENTURER", 200, new ArrayList<>());
-
         UpdatePlayer.addXp(player1, 20);
-        player1.inventory = new ArrayList<>();
 
-        verify(Affichage.getPlayerSummary(player1));
+        String fullSummary = Affichage.getPlayerSummary(player1);
+
+        String inventoryHeader = "Inventaire :";
+        String[] summaryParts = fullSummary.split(inventoryHeader, 2);
+
+        String summaryWithoutRandomItems = summaryParts[0] + inventoryHeader;
+
+        verify(summaryWithoutRandomItems);
     }
 }

@@ -25,7 +25,7 @@ public class Player {
     protected int xp;
 
     public HashMap<String, Integer> abilities;
-    public ArrayList<Item> inventory;
+    private final ArrayList<Item> inventory = new ArrayList<>();
 
     // ----------- Constructor ----------------
 
@@ -55,7 +55,7 @@ public class Player {
         this.avatarName = avatarName;
         this.avatarClass = avatarClass;
         this.gameMoney = gameMoney;
-        this.inventory = inventory;
+        this.inventory.addAll(inventory);
         this.abilities = CharacterRules.getInitialAbilities(avatarClass);
     }
 
