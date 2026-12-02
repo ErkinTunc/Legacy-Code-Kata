@@ -104,6 +104,18 @@ public class PlayerTest {
         assertTrue(player1.hasItem("Lookout Ring"));
     }
 
+    @Test
+    void testConstructorCopiesInventory() {
+        ArrayList<Item> startingItems = new ArrayList<>();
+
+        Player player = new Player(
+                "Florian", "Hero", "ADVENTURER", 100, startingItems);
+
+        startingItems.add(new Item("Magic Bow"));
+
+        assertTrue(player.getInventory().isEmpty());
+    }
+
     // ----------- Carry Capacity Tests -----------
 
     @Test
