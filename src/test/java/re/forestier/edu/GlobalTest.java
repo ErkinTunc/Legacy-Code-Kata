@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 import re.forestier.edu.rpg.Affichage;
 import re.forestier.edu.rpg.Player;
 import re.forestier.edu.rpg.UpdatePlayer;
+import re.forestier.edu.rpg.Item;
 
 import java.util.ArrayList;
 
@@ -32,13 +33,20 @@ public class GlobalTest {
     void testAffichageBase() {
         UpdatePlayer.addXp(player1, 20);
 
-        String fullSummary = Affichage.getPlayerSummary(player1);
+        clearInventory(player1);
 
-        String inventoryHeader = "Inventaire :";
-        String[] summaryParts = fullSummary.split(inventoryHeader, 2);
+        verify(Affichage.getPlayerSummary(player1));
+    }
 
-        String summaryWithoutRandomItems = summaryParts[0] + inventoryHeader;
+    // -------- Helper Methods ----------
 
-        verify(summaryWithoutRandomItems);
+    private static void clearInventory(Player player) {
+        for (Item item : player.getInventory()) {
+            boolean sold = player.sellItem(item);
+
+            if (sold) {
+                player.removeGameMoney(item.getValue());
+            }
+        }
     }
 }
