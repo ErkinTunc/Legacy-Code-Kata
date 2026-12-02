@@ -7,6 +7,7 @@ import re.forestier.edu.rpg.Item;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.*;
 import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class ItemTest {
 
@@ -57,6 +58,13 @@ public class ItemTest {
                 // Expected: invalid item names are rejected.
             }
         }
+    }
+
+    @Test
+    void testItemWithNullName() {
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> new Item(null));
     }
 
 }
