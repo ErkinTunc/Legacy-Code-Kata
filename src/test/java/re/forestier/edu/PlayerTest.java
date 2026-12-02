@@ -116,6 +116,53 @@ public class PlayerTest {
         assertTrue(player.getInventory().isEmpty());
     }
 
+    // ----------- Sell Item Tests -----------
+
+    @Test
+    void testSellOwnedItemReturnsTrue() {
+        Item ring = new Item("Lookout Ring");
+        player1.addItem(ring);
+
+        boolean sold = player1.sellItem(ring);
+
+        assertTrue(sold);
+    }
+
+    @Test
+    void testSellRemovesItemFromInventory() {
+        Item ring = new Item("Lookout Ring");
+        player1.addItem(ring);
+
+        player1.sellItem(ring);
+
+        assertFalse(player1.hasItem("Lookout Ring"));
+    }
+
+    @Test
+    void testSellIncreasesGameMoney() {
+        Item ring = new Item("Lookout Ring");
+        player1.addItem(ring);
+
+        int moneyBeforeSale = player1.gameMoney;
+
+        player1.sellItem(ring);
+
+        int expectedMoney = moneyBeforeSale + ring.getValue();
+
+        assertThat(player1.gameMoney, is(expectedMoney));
+    }
+
+    @Test
+    void testCannotSellFromEmptyInventory() {
+        Item ring = new Item("Lookout Ring");
+
+        boolean sold = player1.sellItem(ring);
+
+        assertFalse(sold);
+        assertTrue(player1.getInventory().isEmpty());
+        assertThat(player1.gameMoney, is(100));
+    }
+
     // ----------- Carry Capacity Tests -----------
 
     @Test

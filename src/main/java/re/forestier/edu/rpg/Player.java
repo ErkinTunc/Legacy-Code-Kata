@@ -105,6 +105,10 @@ public class Player {
         return false;
     }
 
+    public boolean sellItem(Item item) {
+        return false;
+    }
+
     // ------- Getters ----------
 
     public List<Item> getInventory() {
