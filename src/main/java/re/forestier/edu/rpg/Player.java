@@ -2,6 +2,7 @@ package re.forestier.edu.rpg;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 
 /**
  * Class represents an RPG player. It stores player information, manages
@@ -105,6 +106,10 @@ public class Player {
     }
 
     // ------- Getters ----------
+
+    public List<Item> getInventory() {
+        return List.copyOf(inventory);
+    }
 
     public String getAvatarClass() {
         return avatarClass;
