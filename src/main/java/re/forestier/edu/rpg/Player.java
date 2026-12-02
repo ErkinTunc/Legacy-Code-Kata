@@ -106,7 +106,15 @@ public class Player {
     }
 
     public boolean sellItem(Item item) {
-        return false;
+        boolean itemRemoved = inventory.remove(item);
+
+        if (!itemRemoved) {
+            return false;
+        }
+
+        addGameMoney(item.getValue());
+
+        return true;
     }
 
     // ------- Getters ----------
