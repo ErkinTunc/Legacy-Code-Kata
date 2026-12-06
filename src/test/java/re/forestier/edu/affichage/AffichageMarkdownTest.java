@@ -42,4 +42,12 @@ public class AffichageMarkdownTest {
 
         assertTrue(markdown.contains("**Joué par :** Florian"));
     }
+
+    @Test
+    void testMarkdownLevelAndXp() {
+        String markdown = AffichageMarkdown.getPlayerSummary(player1);
+
+        assertTrue(markdown.contains("**Niveau :** 1"));
+        assertTrue(markdown.contains("**XP totale :** 0"));
+    }
 }
