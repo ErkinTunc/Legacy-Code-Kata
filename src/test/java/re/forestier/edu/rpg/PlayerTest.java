@@ -260,7 +260,7 @@ public class PlayerTest {
     // because we have acces to that.
 
     // Level 1: XP < 10
-    
+
     // ----------- XP and Level Tests -----------
 
     private void checkLevel(int xpToAdd, int expectedLevel) {
@@ -298,6 +298,30 @@ public class PlayerTest {
         checkLevel(110, 4);
         checkLevel(1, 5);
         checkLevel(1, 5);
+    }
+
+    // Boundary: 216 XP
+    @Test
+    void testLevel6Boundary() {
+        checkLevel(215, 5);
+        checkLevel(1, 6);
+        checkLevel(1, 6);
+    }
+
+    // Boundary: 438 XP
+    @Test
+    void testLevel7Boundary() {
+        checkLevel(437, 6);
+        checkLevel(1, 7);
+        checkLevel(1, 7);
+    }
+
+    // Boundary: 946 XP
+    @Test
+    void testLevel8Boundary() {
+        checkLevel(945, 7);
+        checkLevel(1, 8);
+        checkLevel(1, 8);
     }
 
     // -------------- getXP() ---------------
