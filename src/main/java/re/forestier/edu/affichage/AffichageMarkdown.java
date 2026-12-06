@@ -11,10 +11,12 @@ public class AffichageMarkdown {
      */
     public static String getPlayerSummary(Player player) {
         StringBuilder result = new StringBuilder();
+
         result
                 .append(markdownPlayerTitle(player))
                 .append(markdownPlayerName(player))
-                .append(markdownLevelAndXp(player));
+                .append(markdownLevelAndXp(player))
+                .append(markdownAbilities(player));
 
         return result.toString();
     }
@@ -39,6 +41,27 @@ public class AffichageMarkdown {
                 .append("**XP totale :** ")
                 .append(player.getXp())
                 .append("\n");
+
+        return result.toString();
+    }
+
+    private static String markdownAbilities(Player player) {
+        StringBuilder result = new StringBuilder();
+        
+        result
+                .append("\n")
+                .append("## Capacités")
+                .append("\n");
+
+        player.getAbilities().forEach((name, level) -> {
+
+            result
+                    .append("* ")
+                    .append(name)
+                    .append(" : ")
+                    .append(level)
+                    .append("\n");
+        });
 
         return result.toString();
     }
