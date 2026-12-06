@@ -47,7 +47,7 @@ public class Affichage {
     private static String formatAbilities(Player player) {
         StringBuilder result = new StringBuilder("\n\nCapacités :");
 
-        player.abilities.forEach((name, level) -> {
+        player.getAbilities().forEach((name, level) -> {
             result.append("\n   ")
                     .append(name)
                     .append(" : ")

@@ -164,8 +164,8 @@ public class UpdatePlayerTest {
         assertThat(result, is(true));
         assertThat(player1.getInventory().size(), is(1)); // Add a random item
 
-        assertThat(player1.abilities.get("INT"), is(2));
-        assertThat(player1.abilities.get("CHA"), is(3));
+        assertThat(player1.getAbilities().get("INT"), is(2));
+        assertThat(player1.getAbilities().get("CHA"), is(3));
     }
 
     @Test
@@ -173,8 +173,8 @@ public class UpdatePlayerTest {
         UpdatePlayer.addXp(player1, 27);
 
         assertThat(player1.getLevel(), is(3));
-        assertThat(player1.abilities.get("ATK"), is(5));
-        assertThat(player1.abilities.get("ALC"), is(1));
+        assertThat(player1.getAbilities().get("ATK"), is(5));
+        assertThat(player1.getAbilities().get("ALC"), is(1));
     }
 
     @Test
@@ -187,7 +187,7 @@ public class UpdatePlayerTest {
         assertThat(adventurer.getLevel(), is(4));
         assertThat(adventurer.getInventory().size(), is(1));
 
-        assertThat(adventurer.abilities,
+        assertThat(adventurer.getAbilities(),
                 is(Map.of(
                         "INT", 2,
                         "ATK", 5,
@@ -203,7 +203,7 @@ public class UpdatePlayerTest {
         UpdatePlayer.addXp(archer, 10);
 
         assertThat(archer.getLevel(), is(2));
-        assertThat(archer.abilities,
+        assertThat(archer.getAbilities(),
                 is(Map.of(
                         "INT", 1,
                         "ATK", 3,
@@ -219,7 +219,7 @@ public class UpdatePlayerTest {
         UpdatePlayer.addXp(dwarf, 27);
 
         assertThat(dwarf.getLevel(), is(3));
-        assertThat(dwarf.abilities,
+        assertThat(dwarf.getAbilities(),
                 is(Map.of(
                         "INT", 1,
                         "ATK", 4,
@@ -234,7 +234,7 @@ public class UpdatePlayerTest {
         UpdatePlayer.addXp(goblin, 111);
 
         assertThat(goblin.getLevel(), is(5));
-        assertThat(goblin.abilities,
+        assertThat(goblin.getAbilities(),
                 is(Map.of(
                         "INT", 2,
                         "ATK", 4,

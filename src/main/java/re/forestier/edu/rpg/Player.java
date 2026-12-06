@@ -1,8 +1,10 @@
 package re.forestier.edu.rpg;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Class represents an RPG player. It stores player information, manages
@@ -24,7 +26,7 @@ public class Player {
     public int currentHealthPoints;
     protected int xp;
 
-    public HashMap<String, Integer> abilities;
+    private HashMap<String, Integer> abilities;
     private final ArrayList<Item> inventory = new ArrayList<>();
 
     // ----------- Constructor ----------------
@@ -135,12 +137,22 @@ public class Player {
         return gameMoney;
     }
 
-    public List<Item> getInventory() {
-        return List.copyOf(inventory);
-    }
-
     public int getXp() {
         return this.xp;
+    }
+
+    /**
+     * Prevents external modification of abilities without copying the map.
+     * Keeps the existing iteration order used by the display.
+     *
+     * @return an unmodifiable view of the player's abilities
+     */
+    public Map<String, Integer> getAbilities() {
+        return Collections.unmodifiableMap(abilities);
+    }
+
+    public List<Item> getInventory() {
+        return List.copyOf(inventory);
     }
 
     /**
@@ -177,6 +189,10 @@ public class Player {
         }
 
         return threshold;
+    }
+
+    void updateAbilities(Map<String, Integer> newAbilities) {
+        abilities.putAll(newAbilities);
     }
 
 }
