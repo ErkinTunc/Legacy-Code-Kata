@@ -50,4 +50,15 @@ public class AffichageMarkdownTest {
         assertTrue(markdown.contains("**Niveau :** 1"));
         assertTrue(markdown.contains("**XP totale :** 0"));
     }
+
+    @Test
+    void testMarkdownAbilities() {
+        String markdown = AffichageMarkdown.getPlayerSummary(player1);
+
+        assertTrue(markdown.contains("## Capacités\n"));
+        assertTrue(markdown.contains("* INT : 1\n"));
+        assertTrue(markdown.contains("* DEF : 1\n"));
+        assertTrue(markdown.contains("* ATK : 3\n"));
+        assertTrue(markdown.contains("* CHA : 2\n"));
+    }
 }
