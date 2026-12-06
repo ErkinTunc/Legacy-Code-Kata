@@ -35,4 +35,11 @@ public class AffichageMarkdownTest {
 
         assertTrue(markdown.startsWith("# Joueur Grognak le barbare\n"));
     }
+
+    @Test
+    void testMarkdownPlayerName() {
+        String markdown = AffichageMarkdown.getPlayerSummary(player1);
+
+        assertTrue(markdown.contains("**Joué par :** Florian"));
+    }
 }
