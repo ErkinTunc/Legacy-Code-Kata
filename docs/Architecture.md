@@ -27,3 +27,9 @@ src/main/java/re/forestier/edu/
 ## Testing
 
 Tests are under `src/test/java`. JUnit checks behavior, ApprovalTests protects existing text output, JaCoCo measures coverage and PIT checks how well the tests detect code changes.
+
+## UML Class Diagram
+
+The diagram below shows the main classes, packages and their relationships.
+
+![UML Class Diagram](/docs/imgs/Legacy_Code_Kata_UML.png)
