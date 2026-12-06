@@ -4,7 +4,7 @@ import re.forestier.edu.rpg.Item;
 import re.forestier.edu.rpg.Player;
 
 /**
- * This class provides formatted player information as text.
+ * This class provides formatted player information as text
  *
  * @author Erkin Tunc Boya
  */

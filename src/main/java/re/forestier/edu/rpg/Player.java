@@ -85,6 +85,12 @@ public class Player {
 
     // --- Item Methods ---
 
+    /**
+     * Adds an item if there is enough space in the inventory
+     *
+     * @param item the item to add
+     * @return true if the item was added, false otherwise
+     */
     public boolean addItem(Item item) {
         float currentWeight = 0;
 
@@ -110,6 +116,12 @@ public class Player {
         return false;
     }
 
+    /**
+     * Sells an item and adds its value to the player's money
+     *
+     * @param item the item to sell
+     * @return true if the item was sold, false otherwise
+     */
     public boolean sellItem(Item item) {
         boolean itemRemoved = inventory.remove(item);
 
@@ -219,6 +231,11 @@ public class Player {
 
     // --- Inventory Methods ---
 
+    /**
+     * Returns a copy of the inventory to prevent external changes
+     *
+     * @return an unmodifiable list of items
+     */
     public List<Item> getInventory() {
         return List.copyOf(inventory);
     }

@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Defines the available items and their properties.
+ * Defines the available items and their properties
  *
  * @author Erkin Tunc Boya
  */

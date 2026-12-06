@@ -3,6 +3,11 @@ package re.forestier.edu.affichage;
 import re.forestier.edu.rpg.Item;
 import re.forestier.edu.rpg.Player;
 
+/**
+ * Creates a Markdown text with the player's information
+ * 
+ * @author Erkin Tunc Boya
+ */
 public class AffichageMarkdown {
 
     /**

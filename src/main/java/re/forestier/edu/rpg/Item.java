@@ -1,5 +1,8 @@
 package re.forestier.edu.rpg;
 
+/**
+ * Represents an item with its name, description, weight and value
+ */
 public class Item {
 
     private final String name;
@@ -9,6 +12,12 @@ public class Item {
 
     // ------------- Constructor ------------
 
+    /**
+     * Creates an item with its properties from ItemCatalog
+     *
+     * @param name the name of the item
+     * @throws IllegalArgumentException if the item is unknown
+     */
     public Item(String name) {
         ItemCatalog.Definition definition = ItemCatalog.get(name);
 

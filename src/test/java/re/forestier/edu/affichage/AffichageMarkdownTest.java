@@ -10,8 +10,6 @@ import re.forestier.edu.rpg.Player;
 
 import java.util.ArrayList;
 
-import static org.hamcrest.MatcherAssert.assertThat;
-import static org.hamcrest.Matchers.startsWith;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class AffichageMarkdownTest {
