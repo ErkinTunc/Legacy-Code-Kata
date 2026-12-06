@@ -59,11 +59,27 @@ public class PlayerTest {
 
     @Test
     void testInvalidAvatarClass() {
-        Player player = new Player(
-                "Florian", "Hero", "MAGE",
-                100, new ArrayList<>());
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> createPlayer("MAGE"));
+    }
 
-        assertThat(player.getAvatarClass(), is(nullValue()));
+    @Test
+    void testConstructorRejectsOverweightInventory() {
+        ArrayList<Item> items = new ArrayList<>();
+
+        for (int i = 0; i < 4; i++) {
+            items.add(new Item("Rune Staff of Curse")); // 2.2kg
+        }
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> new Player(
+                        "Florian",
+                        "Hero",
+                        "DWARF", // Max-Weight: 8.0kg
+                        100,
+                        items));
     }
 
     // ----------- Inventory Tests -----------
