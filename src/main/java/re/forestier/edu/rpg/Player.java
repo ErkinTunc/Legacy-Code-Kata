@@ -206,13 +206,12 @@ public class Player {
      * @return the current level based on XP, up to a predefined maximum value
      */
     public int getLevel() {
-        int maxLevel = 5;
+        int maxLevel = 8;
         for (int level = 2; level <= maxLevel; level++) {
             if (xp < calculateXpThreshold(level)) {
                 return level - 1;
             }
         }
-        // TODO : ajouter les prochains niveaux
 
         return maxLevel;
     }

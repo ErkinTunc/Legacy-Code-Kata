@@ -87,7 +87,9 @@ public class UpdatePlayer {
         HashMap<String, Integer> abilities = CharacterRules.getLevelAbilities(
                 player.getAvatarClass(), newLevel);
 
-        player.updateAbilities(abilities);
+        if (abilities != null) {
+            player.updateAbilities(abilities);
+        }
     }
 
     // --------------- Health helpers -------------------
