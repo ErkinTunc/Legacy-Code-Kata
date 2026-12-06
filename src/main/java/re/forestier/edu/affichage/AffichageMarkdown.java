@@ -10,6 +10,6 @@ public class AffichageMarkdown {
      *         in markdown format
      */
     public static String getPlayerSummary(Player player) {
-        return "";
+        return "# Joueur " + player.avatarName + "\n";
     }
 }
