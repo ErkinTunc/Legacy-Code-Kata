@@ -10,6 +10,20 @@ public class AffichageMarkdown {
      *         in markdown format
      */
     public static String getPlayerSummary(Player player) {
+        StringBuilder result = new StringBuilder();
+        result
+                .append(markdownPlayerTitle(player))
+                .append(markdownPlayerName(player));
+
+        return result.toString();
+    }
+
+    private static String markdownPlayerTitle(Player player) {
         return "# Joueur " + player.getAvatarName() + "\n";
     }
+
+    private static String markdownPlayerName(Player player) {
+        return "**Joué par :** " + player.getPlayerName() + "\n";
+    }
+
 }
