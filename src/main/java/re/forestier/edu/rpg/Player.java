@@ -47,15 +47,21 @@ public class Player {
             int gameMoney,
             ArrayList<Item> inventory) {
 
-        if (!CharacterRules.isValidAvatarClass(avatarClass)) {
-            return;
+        if (avatarClass == null || !CharacterRules.isValidAvatarClass(avatarClass)) {
+            throw new IllegalArgumentException("Unknown avatar class: " + avatarClass);
         }
 
         this.playerName = playerName;
         this.avatarName = avatarName;
         this.avatarClass = avatarClass;
         this.gameMoney = gameMoney;
-        this.inventory.addAll(inventory);
+
+        for (Item item : inventory) {
+            if (!addItem(item)) {
+                throw new IllegalArgumentException("Starting inventory exceeds carry capacity");
+            }
+        }
+        
         this.abilities = CharacterRules.getInitialAbilities(avatarClass);
     }
 
