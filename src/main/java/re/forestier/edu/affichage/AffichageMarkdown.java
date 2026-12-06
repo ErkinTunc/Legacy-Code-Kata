@@ -1,5 +1,6 @@
 package re.forestier.edu.affichage;
 
+import re.forestier.edu.rpg.Item;
 import re.forestier.edu.rpg.Player;
 
 public class AffichageMarkdown {
@@ -16,7 +17,8 @@ public class AffichageMarkdown {
                 .append(markdownPlayerTitle(player))
                 .append(markdownPlayerName(player))
                 .append(markdownLevelAndXp(player))
-                .append(markdownAbilities(player));
+                .append(markdownAbilities(player))
+                .append(markdownInventory(player));
 
         return result.toString();
     }
@@ -47,7 +49,7 @@ public class AffichageMarkdown {
 
     private static String markdownAbilities(Player player) {
         StringBuilder result = new StringBuilder();
-        
+
         result
                 .append("\n")
                 .append("## Capacités")
@@ -62,6 +64,26 @@ public class AffichageMarkdown {
                     .append(level)
                     .append("\n");
         });
+
+        return result.toString();
+    }
+
+    private static String markdownInventory(Player player) {
+        StringBuilder result = new StringBuilder();
+
+        result
+                .append("\n")
+                .append("## Inventaire")
+                .append("\n");
+
+        for (Item item : player.getInventory()) {
+            result
+                    .append("* ")
+                    .append(item.getName())
+                    .append(" : *")
+                    .append(item.getDescription())
+                    .append("*\n");
+        }
 
         return result.toString();
     }
