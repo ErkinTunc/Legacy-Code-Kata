@@ -21,7 +21,6 @@ public class Player {
     private Integer gameMoney;
     private Float realMoney;
 
-    public int level;
     private int maxHealthPoints;
     private int currentHealthPoints;
     protected int xp;
