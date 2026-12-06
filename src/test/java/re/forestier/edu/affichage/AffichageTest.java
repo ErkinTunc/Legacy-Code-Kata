@@ -1,9 +1,10 @@
-package re.forestier.edu;
+package re.forestier.edu.affichage;
 
 import org.junit.jupiter.api.*;
-import re.forestier.edu.rpg.Affichage;
+
 import re.forestier.edu.rpg.UpdatePlayer;
 import re.forestier.edu.rpg.Player;
+import re.forestier.edu.affichage.Affichage;
 import re.forestier.edu.rpg.Item;
 
 import java.util.ArrayList;

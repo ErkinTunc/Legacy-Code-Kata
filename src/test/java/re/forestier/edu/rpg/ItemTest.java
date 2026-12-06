@@ -1,5 +1,5 @@
 
-package re.forestier.edu;
+package re.forestier.edu.rpg;
 
 import org.junit.jupiter.api.Test;
 import re.forestier.edu.rpg.Item;

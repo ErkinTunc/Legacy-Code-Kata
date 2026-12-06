@@ -1,4 +1,7 @@
-package re.forestier.edu.rpg;
+package re.forestier.edu.affichage;
+
+import re.forestier.edu.rpg.Item;
+import re.forestier.edu.rpg.Player;
 
 /**
  * This class provides formatted player information as text.
@@ -35,7 +38,7 @@ public class Affichage {
         result.append("\nNiveau : ")
                 .append(player.getLevel())
                 .append(" (XP totale : ")
-                .append(player.xp)
+                .append(player.getXp())
                 .append(")");
 
         return result.toString();
