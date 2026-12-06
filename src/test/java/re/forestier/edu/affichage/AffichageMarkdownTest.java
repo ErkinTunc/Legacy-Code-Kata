@@ -5,6 +5,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import re.forestier.edu.affichage.AffichageMarkdown;
+import re.forestier.edu.rpg.Item;
 import re.forestier.edu.rpg.Player;
 
 import java.util.ArrayList;
@@ -68,4 +69,16 @@ public class AffichageMarkdownTest {
 
         assertTrue(markdown.contains("## Inventaire\n"));
     }
+
+    @Test
+    void testMarkdownInventoryWithItem() {
+        Item item = new Item("Lookout Ring");
+        assertTrue(player1.addItem(item));
+
+        String markdown = AffichageMarkdown.getPlayerSummary(player1);
+
+        assertTrue(markdown.contains("## Inventaire\n"));
+        assertTrue(markdown.contains("* Lookout Ring : *Prevents surprise attacks*"));
+    }
+    
 }
