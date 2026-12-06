@@ -19,7 +19,6 @@ public class Player {
     private String avatarClass;
 
     private Integer gameMoney;
-    private Float realMoney;
 
     private int maxHealthPoints;
     private int currentHealthPoints;
