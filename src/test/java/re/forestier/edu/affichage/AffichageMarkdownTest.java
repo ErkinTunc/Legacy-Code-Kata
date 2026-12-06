@@ -1,0 +1,38 @@
+
+package re.forestier.edu.affichage;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import re.forestier.edu.affichage.AffichageMarkdown;
+import re.forestier.edu.rpg.Player;
+
+import java.util.ArrayList;
+
+import static org.hamcrest.MatcherAssert.assertThat;
+import static org.hamcrest.Matchers.startsWith;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class AffichageMarkdownTest {
+
+    private Player player1;
+
+    @BeforeEach
+    void setUp() {
+        player1 = new Player(
+                "Florian",
+                "Grognak le barbare",
+                "ADVENTURER",
+                100,
+                new ArrayList<>());
+    }
+
+    // ----------- Markdown Player Information Tests -----------
+
+    @Test
+    void testMarkdownPlayerTitle() {
+        String markdown = AffichageMarkdown.getPlayerSummary(player1);
+
+        assertTrue(markdown.startsWith("# Joueur Grognak le barbare\n"));
+    }
+}
