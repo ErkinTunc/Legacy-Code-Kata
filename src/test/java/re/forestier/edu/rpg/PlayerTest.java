@@ -77,6 +77,18 @@ public class PlayerTest {
     }
 
     @Test
+    void testAddItemAtExactCapacity() {
+        Player archer = createPlayer("ARCHER");
+
+        for (int i = 0; i < 10; i++) {
+            assertTrue(archer.addItem(new Item("Magic Bow")));
+        }
+
+        assertFalse(archer.addItem(new Item("Magic Bow")));
+        assertThat(archer.getInventory().size(), is(10));
+    }
+
+    @Test
     void testRejectItemOverCapacity() {
         Player dwarf = createPlayer("DWARF");
         Item staff = new Item("Rune Staff of Curse");
