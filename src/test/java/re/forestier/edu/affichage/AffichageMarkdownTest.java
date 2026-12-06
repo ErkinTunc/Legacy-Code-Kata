@@ -61,4 +61,11 @@ public class AffichageMarkdownTest {
         assertTrue(markdown.contains("* ATK : 3\n"));
         assertTrue(markdown.contains("* CHA : 2\n"));
     }
+
+    @Test
+    void testMarkdownEmptyInventory() {
+        String markdown = AffichageMarkdown.getPlayerSummary(player1);
+
+        assertTrue(markdown.contains("## Inventaire\n"));
+    }
 }
