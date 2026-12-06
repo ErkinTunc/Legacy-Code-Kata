@@ -23,7 +23,7 @@ public class Player {
 
     private int maxHealthPoints;
     private int currentHealthPoints;
-    protected int xp;
+    private int xp;
 
     private HashMap<String, Integer> abilities;
     private final ArrayList<Item> inventory = new ArrayList<>();
@@ -128,6 +128,12 @@ public class Player {
 
     void addHealthPoints(int amount) {
         currentHealthPoints += amount;
+    }
+
+    // --- XP Methods ---
+
+    void addXp(int amount) {
+        xp += amount;
     }
 
     // --- Ability Methods ---

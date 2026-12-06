@@ -33,7 +33,7 @@ public class UpdatePlayer {
     public static boolean addXp(Player player, int xp) {
 
         int currentLevel = player.getLevel();
-        player.xp += xp;
+        player.addXp(xp);
         int newLevel = player.getLevel();
 
         if (newLevel > currentLevel) {
