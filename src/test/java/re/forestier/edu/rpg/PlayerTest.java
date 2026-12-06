@@ -82,6 +82,17 @@ public class PlayerTest {
                         items));
     }
 
+    @Test
+    void testConstructorAcceptsValidInventory() {
+        ArrayList<Item> items = new ArrayList<>();
+        items.add(new Item("Lookout Ring"));
+
+        Player player = new Player(
+                "Florian", "Hero", "ADVENTURER", 100, items);
+
+        assertTrue(player.hasItem("Lookout Ring"));
+    }
+
     // ----------- Inventory Tests -----------
 
     @Test
