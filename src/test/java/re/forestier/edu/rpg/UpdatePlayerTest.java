@@ -243,6 +243,25 @@ public class UpdatePlayerTest {
                         "DEF", 2)));
     }
 
+    @Test
+    void testAbilitiesPreservedAfterLevel5() {
+        String[] avatarClasses = {
+                "ADVENTURER", "ARCHER", "DWARF", "GOBLIN"
+        };
+
+        for (String avatarClass : avatarClasses) {
+            Player player = createPlayer(avatarClass);
+
+            UpdatePlayer.addXp(player, 111);
+            Map<String, Integer> level5Abilities = Map.copyOf(player.getAbilities());
+
+            UpdatePlayer.addXp(player, 835);
+
+            assertThat(player.getLevel(), is(8));
+            assertThat(player.getAbilities(), is(level5Abilities));
+        }
+    }
+
     // ------------ Health - General Rules --------------
 
     @Test
