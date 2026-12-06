@@ -12,11 +12,11 @@ import java.util.List;
  * @author Erkin Tunc Boya
  */
 public class Player {
-    public String playerName;
-    public String avatarName;
+    private String playerName;
+    private String avatarName;
     private String avatarClass;
 
-    public Integer gameMoney;
+    private Integer gameMoney;
     private Float realMoney;
 
     public int level;
@@ -119,12 +119,28 @@ public class Player {
 
     // ------- Getters ----------
 
-    public List<Item> getInventory() {
-        return List.copyOf(inventory);
+    public String getPlayerName() {
+        return playerName;
+    }
+
+    public String getAvatarName() {
+        return avatarName;
     }
 
     public String getAvatarClass() {
         return avatarClass;
+    }
+
+    public Integer getGameMoney() {
+        return gameMoney;
+    }
+
+    public List<Item> getInventory() {
+        return List.copyOf(inventory);
+    }
+
+    public int getXp() {
+        return this.xp;
     }
 
     /**
@@ -142,10 +158,6 @@ public class Player {
         // TODO : ajouter les prochains niveaux
 
         return maxLevel;
-    }
-
-    public int getXp() {
-        return this.xp;
     }
 
     public float getMaxCarryWeight() {

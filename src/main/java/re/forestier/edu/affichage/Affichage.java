@@ -31,9 +31,9 @@ public class Affichage {
         StringBuilder result = new StringBuilder();
 
         result.append("Joueur ")
-                .append(player.avatarName)
+                .append(player.getAvatarName())
                 .append(" joué par ")
-                .append(player.playerName);
+                .append(player.getPlayerName());
 
         result.append("\nNiveau : ")
                 .append(player.getLevel())

@@ -34,12 +34,12 @@ public class PlayerTest {
     // ----------- Player Creation Tests -------------------------
     @Test
     void testPlayerName() {
-        assertThat(player1.playerName, is("Florian"));
+        assertThat(player1.getPlayerName(), is("Florian"));
     }
 
     @Test
     void testAvatarName() {
-        assertThat(player1.avatarName, is("Grognak le barbare"));
+        assertThat(player1.getAvatarName(), is("Grognak le barbare"));
     }
 
     @Test
@@ -49,7 +49,7 @@ public class PlayerTest {
 
     @Test
     void testPlayerGameMoney() {
-        assertThat(player1.gameMoney, is(100));
+        assertThat(player1.getGameMoney(), is(100));
     }
 
     @Test
@@ -152,13 +152,13 @@ public class PlayerTest {
         Item ring = new Item("Lookout Ring");
         player1.addItem(ring);
 
-        int moneyBeforeSale = player1.gameMoney;
+        int moneyBeforeSale = player1.getGameMoney();
 
         player1.sellItem(ring);
 
         int expectedMoney = moneyBeforeSale + ring.getValue();
 
-        assertThat(player1.gameMoney, is(expectedMoney));
+        assertThat(player1.getGameMoney(), is(expectedMoney));
     }
 
     @Test
@@ -169,7 +169,7 @@ public class PlayerTest {
 
         assertFalse(sold);
         assertTrue(player1.getInventory().isEmpty());
-        assertThat(player1.gameMoney, is(100));
+        assertThat(player1.getGameMoney(), is(100));
     }
 
     // ----------- Carry Capacity Tests -----------
@@ -198,19 +198,19 @@ public class PlayerTest {
     @Test
     void testAddGameMoneyPositive() {
         player1.addGameMoney(200);
-        assertThat(player1.gameMoney, is(300));
+        assertThat(player1.getGameMoney(), is(300));
     }
 
     @Test
     void testAddGameMoneyZero() {
         player1.addGameMoney(0);
-        assertThat(player1.gameMoney, is(100));
+        assertThat(player1.getGameMoney(), is(100));
     }
 
     @Test
     void testAddGameMoneyNegative() {
         player1.addGameMoney(-5);
-        assertThat(player1.gameMoney, is(95));
+        assertThat(player1.getGameMoney(), is(95));
     }
 
     // --------------- Player - removeGameMoney() -------------------
@@ -220,25 +220,25 @@ public class PlayerTest {
     @Test
     void testRemoveGameMoneyPositive() {
         player1.removeGameMoney(50);
-        assertThat(player1.gameMoney, is(50));
+        assertThat(player1.getGameMoney(), is(50));
     }
 
     @Test
     void testRemoveMoneyZero() {
         player1.removeGameMoney(0);
-        assertThat(player1.gameMoney, is(100));
+        assertThat(player1.getGameMoney(), is(100));
     }
 
     @Test
     void testRemoveGameMoneyNegative() {
         player1.removeGameMoney(-5);
-        assertThat(player1.gameMoney, is(105));
+        assertThat(player1.getGameMoney(), is(105));
     }
 
     @Test
     void testRemoveGameMoneyExactBalance() {
         player1.removeGameMoney(100);
-        assertThat(player1.gameMoney, is(0));
+        assertThat(player1.getGameMoney(), is(0));
     }
 
     @Test
@@ -248,7 +248,7 @@ public class PlayerTest {
                 IllegalArgumentException.class,
                 () -> player1.removeGameMoney(101));
 
-        assertThat(player1.gameMoney, is(100));
+        assertThat(player1.getGameMoney(), is(100));
     }
 
     // -------------- Retrieve Level -----------------------
