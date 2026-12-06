@@ -60,7 +60,7 @@ public class UpdatePlayer {
      */
     public static void updateHealthAtEndOfTurn(Player player) {
 
-        if (player.currentHealthPoints == 0) {
+        if (player.getCurrentHealthPoints() == 0) {
             System.out.println("Le joueur est KO !");
             return;
         }
@@ -93,14 +93,14 @@ public class UpdatePlayer {
     // --------------- Health helpers -------------------
 
     private static void applyHealthRegeneration(Player player) {
-        if (player.currentHealthPoints < player.maxHealthPoints / 2) {
+        if (player.getCurrentHealthPoints() < player.getMaxHealthPoints() / 2) {
             CharacterRules.healByAvatarClass(player);
         }
     }
 
     private static void capHealthToMaximum(Player player) {
-        if (player.currentHealthPoints > player.maxHealthPoints) {
-            player.currentHealthPoints = player.maxHealthPoints;
+        if (player.getCurrentHealthPoints() > player.getMaxHealthPoints()) {
+            player.setCurrentHealthPoints(player.getMaxHealthPoints());
         }
     }
 

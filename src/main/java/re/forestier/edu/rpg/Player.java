@@ -22,8 +22,8 @@ public class Player {
     private Float realMoney;
 
     public int level;
-    public int maxHealthPoints;
-    public int currentHealthPoints;
+    private int maxHealthPoints;
+    private int currentHealthPoints;
     protected int xp;
 
     private HashMap<String, Integer> abilities;
@@ -63,6 +63,8 @@ public class Player {
 
     // ----------- Public Methods ----------------
 
+    // --- GameMoney Methods ---
+
     /**
      * The player's balance cannot become negative.
      *
@@ -81,6 +83,8 @@ public class Player {
     public void addGameMoney(int amount) {
         gameMoney = gameMoney + amount;
     }
+
+    // --- Item Methods ---
 
     public boolean addItem(Item item) {
         float currentWeight = 0;
@@ -119,7 +123,31 @@ public class Player {
         return true;
     }
 
-    // ------- Getters ----------
+    // ----------- Player Operations -----------
+
+    // --- Health Methods ---
+
+    void addHealthPoints(int amount) {
+        currentHealthPoints += amount;
+    }
+
+    // --- Ability Methods ---
+
+    void updateAbilities(Map<String, Integer> newAbilities) {
+        abilities.putAll(newAbilities);
+    }
+
+    // ---------- Setters -----------------
+
+    void setMaxHealthPoints(int health) {
+        maxHealthPoints = health;
+    }
+
+    void setCurrentHealthPoints(int health) {
+        currentHealthPoints = health;
+    }
+
+    // ------------ Getters ---------------
 
     public String getPlayerName() {
         return playerName;
@@ -133,26 +161,26 @@ public class Player {
         return avatarClass;
     }
 
+    // --- GameMoney Methods ---
+
     public Integer getGameMoney() {
         return gameMoney;
     }
 
+    // --- Health Methods ---
+
+    public int getMaxHealthPoints() {
+        return maxHealthPoints;
+    }
+
+    public int getCurrentHealthPoints() {
+        return currentHealthPoints;
+    }
+
+    // --- XP Level Methods ---
+
     public int getXp() {
         return this.xp;
-    }
-
-    /**
-     * Prevents external modification of abilities without copying the map.
-     * Keeps the existing iteration order used by the display.
-     *
-     * @return an unmodifiable view of the player's abilities
-     */
-    public Map<String, Integer> getAbilities() {
-        return Collections.unmodifiableMap(abilities);
-    }
-
-    public List<Item> getInventory() {
-        return List.copyOf(inventory);
     }
 
     /**
@@ -172,6 +200,24 @@ public class Player {
         return maxLevel;
     }
 
+    // --- Ability Methods ---
+
+    /**
+     * Prevents external modification of abilities without copying the map.
+     * Keeps the existing iteration order used by the display.
+     *
+     * @return an unmodifiable view of the player's abilities
+     */
+    public Map<String, Integer> getAbilities() {
+        return Collections.unmodifiableMap(abilities);
+    }
+
+    // --- Inventory Methods ---
+
+    public List<Item> getInventory() {
+        return List.copyOf(inventory);
+    }
+
     public float getMaxCarryWeight() {
         return CharacterRules.getMaxCarryWeight(avatarClass);
     }
@@ -189,10 +235,6 @@ public class Player {
         }
 
         return threshold;
-    }
-
-    void updateAbilities(Map<String, Integer> newAbilities) {
-        abilities.putAll(newAbilities);
     }
 
 }

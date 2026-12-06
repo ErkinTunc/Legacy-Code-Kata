@@ -50,8 +50,8 @@ public class UpdatePlayerTest {
                 "Florian", "Grognak le barbare",
                 type, 100, new ArrayList<>());
 
-        player.maxHealthPoints = 100;
-        player.currentHealthPoints = 40;
+        player.setMaxHealthPoints(100);
+        player.setCurrentHealthPoints(40);
 
         return player;
     }
@@ -247,11 +247,11 @@ public class UpdatePlayerTest {
 
     @Test
     void testPlayerKO() {
-        player1.maxHealthPoints = 100;
-        player1.currentHealthPoints = 0;
+        player1.setMaxHealthPoints(100);
+        player1.setCurrentHealthPoints(0);
 
         UpdatePlayer.updateHealthAtEndOfTurn(player1);
-        assertThat(player1.currentHealthPoints, is(0));
+        assertThat(player1.getCurrentHealthPoints(), is(0));
 
         assertThat(
                 outputStream.toString(),
@@ -260,45 +260,45 @@ public class UpdatePlayerTest {
 
     @Test
     void testHealthBelowHalf() {
-        player1.maxHealthPoints = 100;
-        player1.currentHealthPoints = 40;
+        player1.setMaxHealthPoints(100);
+        player1.setCurrentHealthPoints(40);
 
         UpdatePlayer.updateHealthAtEndOfTurn(player1);
 
-        assertThat(player1.currentHealthPoints, is(41)); // player1 starts with Level1
+        assertThat(player1.getCurrentHealthPoints(), is(41)); // player1 starts with Level1
         // 40 + 2 - 1 = 41
     }
 
     @Test
     void testHealthExactlyHalf() {
-        player1.maxHealthPoints = 100;
-        player1.currentHealthPoints = 50;
+        player1.setMaxHealthPoints(100);
+        player1.setCurrentHealthPoints(50);
 
         UpdatePlayer.updateHealthAtEndOfTurn(player1);
 
-        assertThat(player1.currentHealthPoints, is(50));
+        assertThat(player1.getCurrentHealthPoints(), is(50));
     }
 
     @Test
     void testHealthAboveMaximum() {
-        player1.maxHealthPoints = 100;
-        player1.currentHealthPoints = 120;
+        player1.setMaxHealthPoints(100);
+        player1.setCurrentHealthPoints(120);
 
         UpdatePlayer.updateHealthAtEndOfTurn(player1);
 
-        assertThat(player1.currentHealthPoints, is(100));
+        assertThat(player1.getCurrentHealthPoints(), is(100));
     }
 
     @Test
     void testInvalidHealthState() {
         UpdatePlayer.addXp(player1, 27);
 
-        player1.maxHealthPoints = 0;
-        player1.currentHealthPoints = -1;
+        player1.setMaxHealthPoints(0);
+        player1.setCurrentHealthPoints(-1);
 
         UpdatePlayer.updateHealthAtEndOfTurn(player1);
 
-        assertThat(player1.currentHealthPoints, is(0));
+        assertThat(player1.getCurrentHealthPoints(), is(0));
     }
 
     // ------------- Health - Class-specific Rules -----------
@@ -306,13 +306,13 @@ public class UpdatePlayerTest {
     // --- Adventurer ---
     @Test
     void testAdventurerLevel3Healing() {
-        player1.maxHealthPoints = 100;
-        player1.currentHealthPoints = 40;
+        player1.setMaxHealthPoints(100);
+        player1.setCurrentHealthPoints(40);
 
         UpdatePlayer.addXp(player1, 27);
         UpdatePlayer.updateHealthAtEndOfTurn(player1);
 
-        assertThat(player1.currentHealthPoints, is(42));
+        assertThat(player1.getCurrentHealthPoints(), is(42));
     }
 
     // --- Archer ---
@@ -322,7 +322,7 @@ public class UpdatePlayerTest {
 
         UpdatePlayer.updateHealthAtEndOfTurn(player);
 
-        assertThat(player.currentHealthPoints, is(41));
+        assertThat(player.getCurrentHealthPoints(), is(41));
     }
 
     @Test
@@ -335,7 +335,7 @@ public class UpdatePlayerTest {
 
         UpdatePlayer.updateHealthAtEndOfTurn(archer);
 
-        assertThat(archer.currentHealthPoints, is(45));
+        assertThat(archer.getCurrentHealthPoints(), is(45));
     }
 
     // --- Dwarf ---
@@ -345,7 +345,7 @@ public class UpdatePlayerTest {
 
         UpdatePlayer.updateHealthAtEndOfTurn(player);
 
-        assertThat(player.currentHealthPoints, is(41));
+        assertThat(player.getCurrentHealthPoints(), is(41));
     }
 
     @Test
@@ -357,11 +357,11 @@ public class UpdatePlayerTest {
 
         int normalHealing = 1;
         int elixirBonus = 1;
-        int expectedHealth = dwarf.currentHealthPoints + normalHealing + elixirBonus;
+        int expectedHealth = dwarf.getCurrentHealthPoints() + normalHealing + elixirBonus;
 
         UpdatePlayer.updateHealthAtEndOfTurn(dwarf);
 
-        assertThat(dwarf.currentHealthPoints, is(expectedHealth));
+        assertThat(dwarf.getCurrentHealthPoints(), is(expectedHealth));
     }
 
     // --- Goblin ---
@@ -371,7 +371,7 @@ public class UpdatePlayerTest {
 
         UpdatePlayer.updateHealthAtEndOfTurn(goblin);
 
-        assertThat(goblin.currentHealthPoints, is(42));
+        assertThat(goblin.getCurrentHealthPoints(), is(42));
     }
 
 }

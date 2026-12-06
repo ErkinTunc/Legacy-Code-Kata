@@ -210,32 +210,34 @@ public class CharacterRules {
     }
 
     private static void healAdventurer(Player player) {
-        player.currentHealthPoints += 2;
+        player.addHealthPoints(2);
 
         if (player.getLevel() < 3) {
-            player.currentHealthPoints -= 1;
+            player.addHealthPoints(-1);
         }
     }
 
     private static void healDwarf(Player player) {
-        player.currentHealthPoints += 1;
+        player.addHealthPoints(1);
 
         if (player.hasItem("Holy Elixir")) {
-            player.currentHealthPoints += 1;
+            player.addHealthPoints(1);
         }
 
     }
 
     private static void healArcher(Player player) {
-        player.currentHealthPoints += 1;
+        player.addHealthPoints(1);
 
         if (player.hasItem("Magic Bow")) {
-            player.currentHealthPoints += player.currentHealthPoints / 8 - 1;
+
+            int bonusHealth = player.getCurrentHealthPoints() / 8 - 1;
+            player.addHealthPoints(bonusHealth);
         }
     }
 
     private static void healGoblin(Player player) {
-        player.currentHealthPoints += 2;
+        player.addHealthPoints(2);
     }
 
 }
