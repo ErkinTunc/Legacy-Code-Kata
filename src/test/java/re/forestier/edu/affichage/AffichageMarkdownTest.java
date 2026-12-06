@@ -63,6 +63,8 @@ public class AffichageMarkdownTest {
         assertTrue(markdown.contains("* CHA : 2\n"));
     }
 
+    // ----- Inventory Tests -----
+
     @Test
     void testMarkdownEmptyInventory() {
         String markdown = AffichageMarkdown.getPlayerSummary(player1);
@@ -80,5 +82,16 @@ public class AffichageMarkdownTest {
         assertTrue(markdown.contains("## Inventaire\n"));
         assertTrue(markdown.contains("* Lookout Ring : *Prevents surprise attacks*"));
     }
-    
+
+    @Test
+    void testMarkdownInventoryWithMultipleItems() {
+        player1.addItem(new Item("Lookout Ring"));
+        player1.addItem(new Item("Holy Elixir"));
+
+        String markdown = AffichageMarkdown.getPlayerSummary(player1);
+
+        assertTrue(markdown.contains("* Lookout Ring : *Prevents surprise attacks*"));
+        assertTrue(markdown.contains("* Holy Elixir : *Recover your HP*"));
+    }
+
 }
