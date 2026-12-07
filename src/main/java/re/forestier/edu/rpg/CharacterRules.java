@@ -10,6 +10,11 @@ import java.util.HashMap;
  */
 public class CharacterRules {
 
+    // ---------------- Constants ----------------------
+
+    private static final int ADVENTURER_FULL_HEAL_LEVEL = 3;
+    private static final int MAGIC_BOW_HEAL_DIVISOR = 8;
+
     // ---------------- Ability definitions ----------------------
 
     /**
@@ -226,12 +231,17 @@ public class CharacterRules {
 
     }
 
+    /**
+     * The Magic Bow bonus is calculated after the base healing.
+     * Integer division preserves the original healing rule.
+     */
     private static void healArcher(Player player) {
         player.addHealthPoints(1);
 
         if (player.hasItem("Magic Bow")) {
+            int bonusHealth = player.getCurrentHealthPoints()
+                    / MAGIC_BOW_HEAL_DIVISOR - 1;
 
-            int bonusHealth = player.getCurrentHealthPoints() / 8 - 1;
             player.addHealthPoints(bonusHealth);
         }
     }
