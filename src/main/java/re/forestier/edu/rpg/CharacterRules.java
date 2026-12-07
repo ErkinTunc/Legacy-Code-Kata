@@ -221,7 +221,7 @@ public class CharacterRules {
     private static void healAdventurer(Player player) {
         player.addHealthPoints(2);
 
-        if (player.getLevel() < 3) {
+        if (player.getLevel() < ADVENTURER_FULL_HEAL_LEVEL) {
             player.addHealthPoints(-1);
         }
     }
