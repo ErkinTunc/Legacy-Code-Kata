@@ -1,10 +1,10 @@
 package re.forestier.edu.characters;
 
 public enum Ability {
-    INT,
-    ATK,
+    VIS,
     DEF,
-    CHA,
+    ATK,
     ALC,
-    VIS
+    CHA,
+    INT
 }
