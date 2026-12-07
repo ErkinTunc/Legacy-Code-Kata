@@ -1,15 +1,22 @@
 package re.forestier.edu.characters;
 
-import java.util.HashMap;
 import java.util.Map;
 
 import re.forestier.edu.items.ItemType;
 import re.forestier.edu.rpg.Player;
 
+/**
+ * Defines the carrying capacity, healing rules
+ * and ability progression of the Archer.
+ */
 public class Archer implements Capabilities {
+
+    // ---------------- Constants ----------------------
 
     private static final float MAX_CARRY_WEIGHT = 10.0f;
     private static final int MAGIC_BOW_HEAL_DIVISOR = 8;
+
+    // ---------------- Public Methods ----------------------
 
     @Override
     public float getMaxCarryWeight() {
@@ -17,8 +24,12 @@ public class Archer implements Capabilities {
     }
 
     /**
-     * Calculates healing using the player's health after
-     * the base recovery when a Magic Bow is equipped.
+     * When the player owns a Magic Bow, healing is calculated
+     * using the current health plus the base recovery.
+     * Integer division preserves the original healing rule.
+     *
+     * @param player the player to heal
+     * @return the amount of health points to add
      */
     @Override
     public int calculateHealing(Player player) {

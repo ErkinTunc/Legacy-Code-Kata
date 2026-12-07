@@ -9,8 +9,8 @@ import re.forestier.edu.items.Item;
 import re.forestier.edu.items.ItemType;
 
 /**
- * This class manages updates to the player's attributes,
- * level progression, health regeneration, and abilities.
+ * Coordinates player progression and end-of-turn updates.
+ * Character-specific rules are delegated through the Player class.
  *
  * @author Erkin Tunc Boya
  */
@@ -25,11 +25,12 @@ public class UpdatePlayer {
     // ---------------- Public API -------------------
 
     /**
-     * If the player levels up with the given XP, they get a new random item and
-     * receive updated abilities.
+     * Adds experience points and applies the ability updates
+     * for every level reached, including intermediate levels.
+     * Attempts to add one random item when the player levels up.
      *
-     * @param player the player whose XP will change
-     * @param xp     the XP that will be added
+     * @param player the player whose experience is updated
+     * @param xp     the experience points to add
      * @return true if the player levels up, false otherwise
      */
     public static boolean addXp(Player player, int xp) {
@@ -52,13 +53,12 @@ public class UpdatePlayer {
     }
 
     /**
-     * Health regeneration happens when the player has less than half
-     * of their maximum health.
-     * If HP is 0, a KO message is printed and no regeneration occurs.
-     * If the player's HP is above the maximum limit, it is reduced
-     * to the maximum possible HP.
+     * Updates the player's health at the end of a turn.
+     * Players with zero health are knocked out and cannot regenerate.
+     * Regeneration occurs below half of the maximum health.
+     * Health cannot remain above the maximum after the update.
      *
-     * @param player the player whose health will be updated
+     * @param player the player whose health is updated
      */
     public static void updateHealthAtEndOfTurn(Player player) {
 
@@ -73,11 +73,23 @@ public class UpdatePlayer {
 
     // ---------------- XP helpers ---------------------
 
+    /**
+     * Attempts to add a random item to the player's inventory.
+     * The item is not added if it exceeds the carrying capacity.
+     *
+     * @param player the player receiving the item
+     */
     private static void giveRandomItem(Player player) {
         ItemType selectedType = selectRandomItemType();
         player.addItem(new Item(selectedType));
     }
 
+    /**
+     * Selects an item from the available loot types.
+     * Magic Bow is excluded to preserve the original loot rules.
+     *
+     * @return a randomly selected lootable item type
+     */
     private static ItemType selectRandomItemType() {
         Random random = new Random();
         int index = random.nextInt(LOOTABLE_ITEM_TYPES.size());
@@ -87,6 +99,13 @@ public class UpdatePlayer {
 
     // --------------- Health helpers -------------------
 
+    /**
+     * Applies character-specific healing only when the player's
+     * health is below half of the maximum health.
+     * Integer division preserves the original health threshold.
+     *
+     * @param player the player whose health may regenerate
+     */
     private static void applyHealthRegeneration(Player player) {
         if (player.getCurrentHealthPoints() < player.getMaxHealthPoints() / 2) {
             player.regenerateHealth();

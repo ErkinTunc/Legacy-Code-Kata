@@ -1,14 +1,20 @@
 package re.forestier.edu.characters;
 
-import java.util.HashMap;
-import java.util.LinkedHashMap;
 import java.util.Map;
 
 import re.forestier.edu.rpg.Player;
 
+/**
+ * Defines the carrying capacity, healing rules
+ * and ability progression of the Goblin.
+ */
 public class Goblin implements Capabilities {
 
+    // ---------------- Constants ----------------------
+
     private static final float MAX_CARRY_WEIGHT = 12.0f;
+
+    // ---------------- Public Methods ----------------------
 
     @Override
     public float getMaxCarryWeight() {

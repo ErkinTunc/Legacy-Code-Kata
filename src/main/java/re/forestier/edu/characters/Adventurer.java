@@ -1,21 +1,33 @@
 package re.forestier.edu.characters;
 
-import java.util.HashMap;
 import java.util.Map;
 
 import re.forestier.edu.rpg.Player;
 
+/**
+ * Defines the carrying capacity, healing rules
+ * and ability progression of the Adventurer.
+ */
 public class Adventurer implements Capabilities {
 
+    // ---------------- Constants ----------------------
+
     private static final float MAX_CARRY_WEIGHT = 10.0f;
+    private static final int ADVENTURER_FULL_HEAL_LEVEL = 3;
 
     @Override
     public float getMaxCarryWeight() {
         return MAX_CARRY_WEIGHT;
     }
 
-    private static final int ADVENTURER_FULL_HEAL_LEVEL = 3;
+    // ---------------- Public Methods ----------------------
 
+    /**
+     * Healing becomes more effective once the player reaches level 3.
+     *
+     * @param player the player to heal
+     * @return the amount of health points to add
+     */
     @Override
     public int calculateHealing(Player player) {
         if (player.getLevel() < ADVENTURER_FULL_HEAL_LEVEL) {

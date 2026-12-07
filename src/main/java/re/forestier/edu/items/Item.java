@@ -1,8 +1,8 @@
 package re.forestier.edu.items;
 
 /**
- * Represents an inventory item with properties
- * defined by its item type.
+ * Represents an individual inventory item.
+ * Its fixed properties are shared through ItemType.
  */
 public class Item {
 
@@ -11,7 +11,7 @@ public class Item {
     // ------------- Constructor ------------
 
     /**
-     * Creates an item with the properties defined by its item type
+     * Creates an item using the properties of its item type.
      *
      * @param type the type of the item
      * @throws IllegalArgumentException if the item type is null

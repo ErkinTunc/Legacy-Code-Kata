@@ -1,8 +1,9 @@
 package re.forestier.edu.items;
 
 /**
- * Defines the available item types and their shared properties.
- * Each item type has fixed properties shared by all items of that type.
+ * Defines the available item types and their fixed properties.
+ * Centralizes shared item data to avoid duplication
+ * between individual inventory items.
  */
 public enum ItemType {
 
@@ -39,17 +40,31 @@ public enum ItemType {
             "Magic Bow",
             "A magical bow", 1.0f, 200);
 
+    // ----------- Atributes ----------------
+
     private final String name;
     private final String description;
     private final float weight;
     private final int value;
 
+    // ----------- Constructor ----------------
+
+    /**
+     * Defines the shared properties of an item type.
+     *
+     * @param name        the displayed item name
+     * @param description the description shown to the player
+     * @param weight      the inventory weight of the item
+     * @param value       the amount of money received when selling the item
+     */
     ItemType(String name, String description, float weight, int value) {
         this.name = name;
         this.description = description;
         this.weight = weight;
         this.value = value;
     }
+
+    // ----------- Getters ----------------
 
     public String getName() {
         return name;
