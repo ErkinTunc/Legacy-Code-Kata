@@ -27,6 +27,8 @@ public class Player {
     private HashMap<String, Integer> abilities;
     private final ArrayList<Item> inventory = new ArrayList<>();
 
+    private static final int MAX_LEVEL = 8;
+
     // ----------- Constructor ----------------
 
     /**
@@ -47,6 +49,7 @@ public class Player {
             int gameMoney,
             ArrayList<Item> inventory) {
 
+        // TODO : soit enum - soit une heritahe avec 4 classe
         if (avatarClass == null || !CharacterRules.isValidAvatarClass(avatarClass)) {
             throw new IllegalArgumentException("Unknown avatar class: " + avatarClass);
         }
@@ -61,7 +64,7 @@ public class Player {
                 throw new IllegalArgumentException("Starting inventory exceeds carry capacity");
             }
         }
-        
+
         this.abilities = CharacterRules.getInitialAbilities(avatarClass);
     }
 
@@ -211,14 +214,13 @@ public class Player {
      * @return the current level based on XP, up to a predefined maximum value
      */
     public int getLevel() {
-        int maxLevel = 8;
-        for (int level = 2; level <= maxLevel; level++) {
+        for (int level = 2; level <= MAX_LEVEL; level++) {
             if (xp < calculateXpThreshold(level)) {
                 return level - 1;
             }
         }
 
-        return maxLevel;
+        return MAX_LEVEL;
     }
 
     // --- Ability Methods ---
