@@ -27,7 +27,12 @@ public class Player {
     private HashMap<String, Integer> abilities;
     private final ArrayList<Item> inventory = new ArrayList<>();
 
+    // ----------- Constants ----------------
+
     private static final int MAX_LEVEL = 8;
+
+    private static final int BASE_XP_PER_LEVEL = 10;
+    private static final int PREVIOUS_XP_DIVISOR = 4;
 
     // ----------- Constructor ----------------
 
@@ -252,14 +257,22 @@ public class Player {
 
     // ----------- Private helpers ---------------
 
+    /**
+     * Calculates the total XP required to reach a given level.
+     * Each level depends on the XP required for the previous level.
+     * Integer division is used to preserve the original progression rules.
+     * 
+     * @param level the target level
+     * @return the XP required to reach that level
+     */
     private static int calculateXpThreshold(int level) {
         // XP threshold formula (integer division):
         // XP(n) = (n - 1) * 10 + (n * XP(n - 1)) / 4
         int threshold = 0;
 
         for (int i = 2; i <= level; i++) {
-            threshold = (i - 1) * 10
-                    + (i * threshold) / 4;
+            threshold = (i - 1) * BASE_XP_PER_LEVEL
+                    + (i * threshold) / PREVIOUS_XP_DIVISOR;
         }
 
         return threshold;
