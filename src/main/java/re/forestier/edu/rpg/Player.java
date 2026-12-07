@@ -76,7 +76,7 @@ public class Player {
             }
         }
 
-        this.abilities = CharacterRules.getInitialAbilities(characterType.name());
+        this.abilities = capabilities.getAbilitiesByLevel().get(1);
     }
 
     // ----------- Public Methods ----------------
@@ -169,8 +169,12 @@ public class Player {
 
     // --- Ability Methods ---
 
-    void updateAbilities(Map<String, Integer> newAbilities) {
-        abilities.putAll(newAbilities);
+    void updateAbilitiesForLevel(int level) {
+        Map<String, Integer> newAbilities = capabilities.getAbilitiesByLevel().get(level);
+
+        if (newAbilities != null) {
+            abilities.putAll(newAbilities);
+        }
     }
 
     // ---------- Setters -----------------

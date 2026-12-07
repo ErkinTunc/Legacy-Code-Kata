@@ -49,7 +49,7 @@ public class UpdatePlayer {
 
             for (int levelToApply = currentLevel + 1; levelToApply <= newLevel; levelToApply++) {
 
-                updateAbilities(player, levelToApply);
+                player.updateAbilitiesForLevel(levelToApply);
             }
 
             return true;
@@ -89,15 +89,6 @@ public class UpdatePlayer {
         int index = random.nextInt(LOOTABLE_ITEM_TYPES.size());
 
         return LOOTABLE_ITEM_TYPES.get(index);
-    }
-
-    private static void updateAbilities(Player player, int newLevel) {
-        HashMap<String, Integer> abilities = CharacterRules.getLevelAbilities(
-                player.getAvatarClass(), newLevel);
-
-        if (abilities != null) {
-            player.updateAbilities(abilities);
-        }
     }
 
     // --------------- Health helpers -------------------
