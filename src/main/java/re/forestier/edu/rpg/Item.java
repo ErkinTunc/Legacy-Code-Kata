@@ -1,47 +1,48 @@
 package re.forestier.edu.rpg;
 
 /**
- * Represents an item with its name, description, weight and value
+ * Represents an inventory item with properties
+ * defined by its item type.
  */
 public class Item {
 
-    private final String name;
-    private final String description;
-    private final float weight;
-    private final int value;
+    private final ItemType type;
 
     // ------------- Constructor ------------
 
     /**
-     * Creates an item with its properties from ItemCatalog
+     * Creates an item with the properties defined by its item type
      *
-     * @param name the name of the item
-     * @throws IllegalArgumentException if the item is unknown
+     * @param type the type of the item
+     * @throws IllegalArgumentException if the item type is null
      */
-    public Item(String name) {
-        ItemCatalog.Definition definition = ItemCatalog.get(name);
+    public Item(ItemType type) {
+        if (type == null) {
+            throw new IllegalArgumentException("Item type cannot be null");
+        }
 
-        this.name = name;
-        this.description = definition.description();
-        this.weight = definition.weight();
-        this.value = definition.value();
+        this.type = type;
     }
 
     // ----------- Getters -------------
 
+    public ItemType getType() {
+        return type;
+    }
+
     public String getName() {
-        return name;
+        return type.getName();
     }
 
     public String getDescription() {
-        return description;
+        return type.getDescription();
     }
 
     public float getWeight() {
-        return weight;
+        return type.getWeight();
     }
 
     public int getValue() {
-        return value;
+        return type.getValue();
     }
 }

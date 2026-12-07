@@ -1,5 +1,7 @@
 package re.forestier.edu.rpg;
 
+import java.util.Arrays;
+import java.util.List;
 import java.util.HashMap;
 import java.util.Random;
 
@@ -10,6 +12,12 @@ import java.util.Random;
  * @author Erkin Tunc Boya
  */
 public class UpdatePlayer {
+
+    // ---------------- Constant -------------------
+
+    private static final List<ItemType> LOOTABLE_ITEM_TYPES = Arrays.stream(ItemType.values())
+            .filter(type -> type != ItemType.MAGIC_BOW)
+            .toList();
 
     // ---------------- Public API -------------------
 
@@ -72,15 +80,15 @@ public class UpdatePlayer {
     // ---------------- XP helpers ---------------------
 
     private static void giveRandomItem(Player player) {
+        ItemType selectedType = selectRandomItemType();
+        player.addItem(new Item(selectedType));
+    }
+
+    private static ItemType selectRandomItemType() {
         Random random = new Random();
+        int index = random.nextInt(LOOTABLE_ITEM_TYPES.size());
 
-        var itemNames = ItemCatalog.getLootableItemNames();
-
-        int randomIndex = random.nextInt(itemNames.size());
-        String selectedItemName = itemNames.get(randomIndex);
-
-        Item item = new Item(selectedItemName);
-        player.addItem(item);
+        return LOOTABLE_ITEM_TYPES.get(index);
     }
 
     private static void updateAbilities(Player player, int newLevel) {

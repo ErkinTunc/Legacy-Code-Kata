@@ -69,7 +69,7 @@ public class PlayerTest {
         ArrayList<Item> items = new ArrayList<>();
 
         for (int i = 0; i < 4; i++) {
-            items.add(new Item("Rune Staff of Curse")); // 2.2kg
+            items.add(new Item(ItemType.RUNE_STAFF_OF_CURSE)); // 2.2kg
         }
 
         assertThrows(
@@ -85,19 +85,19 @@ public class PlayerTest {
     @Test
     void testConstructorAcceptsValidInventory() {
         ArrayList<Item> items = new ArrayList<>();
-        items.add(new Item("Lookout Ring"));
+        items.add(new Item(ItemType.LOOKOUT_RING));
 
         Player player = new Player(
                 "Florian", "Hero", "ADVENTURER", 100, items);
 
-        assertTrue(player.hasItem("Lookout Ring"));
+        assertTrue(player.hasItem(ItemType.LOOKOUT_RING));
     }
 
     // ----------- Inventory Tests -----------
 
     @Test
     void testAddItemWithinCapacity() {
-        Item ring = new Item("Lookout Ring");
+        Item ring = new Item(ItemType.LOOKOUT_RING);
 
         assertTrue(player1.addItem(ring));
         assertThat(player1.getInventory().size(), is(1));
@@ -108,17 +108,17 @@ public class PlayerTest {
         Player archer = createPlayer("ARCHER");
 
         for (int i = 0; i < 10; i++) {
-            assertTrue(archer.addItem(new Item("Magic Bow")));
+            assertTrue(archer.addItem(new Item(ItemType.MAGIC_BOW)));
         }
 
-        assertFalse(archer.addItem(new Item("Magic Bow")));
+        assertFalse(archer.addItem(new Item(ItemType.MAGIC_BOW)));
         assertThat(archer.getInventory().size(), is(10));
     }
 
     @Test
     void testRejectItemOverCapacity() {
         Player dwarf = createPlayer("DWARF");
-        Item staff = new Item("Rune Staff of Curse");
+        Item staff = new Item(ItemType.RUNE_STAFF_OF_CURSE);
 
         assertTrue(dwarf.addItem(staff));
         assertTrue(dwarf.addItem(staff));
@@ -131,7 +131,7 @@ public class PlayerTest {
 
     @Test
     void testInventoryCannotBeModifiedDirectly() {
-        Item ring = new Item("Lookout Ring");
+        Item ring = new Item(ItemType.LOOKOUT_RING);
 
         assertTrue(player1.addItem(ring));
 
@@ -139,7 +139,7 @@ public class PlayerTest {
             player1.getInventory().clear();
         });
 
-        assertTrue(player1.hasItem("Lookout Ring"));
+        assertTrue(player1.hasItem(ItemType.LOOKOUT_RING));
     }
 
     @Test
@@ -149,17 +149,17 @@ public class PlayerTest {
         Player player = new Player(
                 "Florian", "Hero", "ADVENTURER", 100, startingItems);
 
-        startingItems.add(new Item("Magic Bow"));
+        startingItems.add(new Item(ItemType.MAGIC_BOW));
 
         assertTrue(player.getInventory().isEmpty());
     }
 
     @Test
     void testHasItemReturnsFalseForDifferentItem() {
-        Item ring = new Item("Lookout Ring");
+        Item ring = new Item(ItemType.LOOKOUT_RING);
         player1.addItem(ring);
 
-        boolean hasMagicBow = player1.hasItem("Magic Bow");
+        boolean hasMagicBow = player1.hasItem(ItemType.MAGIC_BOW);
 
         assertFalse(hasMagicBow);
     }
@@ -168,7 +168,7 @@ public class PlayerTest {
 
     @Test
     void testSellOwnedItemReturnsTrue() {
-        Item ring = new Item("Lookout Ring");
+        Item ring = new Item(ItemType.LOOKOUT_RING);
         player1.addItem(ring);
 
         boolean sold = player1.sellItem(ring);
@@ -178,17 +178,17 @@ public class PlayerTest {
 
     @Test
     void testSellRemovesItemFromInventory() {
-        Item ring = new Item("Lookout Ring");
+        Item ring = new Item(ItemType.LOOKOUT_RING);
         player1.addItem(ring);
 
         player1.sellItem(ring);
 
-        assertFalse(player1.hasItem("Lookout Ring"));
+        assertFalse(player1.hasItem(ItemType.LOOKOUT_RING));
     }
 
     @Test
     void testSellIncreasesGameMoney() {
-        Item ring = new Item("Lookout Ring");
+        Item ring = new Item(ItemType.LOOKOUT_RING);
         player1.addItem(ring);
 
         int moneyBeforeSale = player1.getGameMoney();
@@ -202,7 +202,7 @@ public class PlayerTest {
 
     @Test
     void testCannotSellFromEmptyInventory() {
-        Item ring = new Item("Lookout Ring");
+        Item ring = new Item(ItemType.LOOKOUT_RING);
 
         boolean sold = player1.sellItem(ring);
 

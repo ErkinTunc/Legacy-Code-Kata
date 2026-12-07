@@ -10,6 +10,15 @@ import java.util.HashMap;
  */
 public class CharacterRules {
 
+    // ---------------- Constants ----------------------
+
+    private static final int ADVENTURER_FULL_HEAL_LEVEL = 3;
+    private static final int MAGIC_BOW_HEAL_DIVISOR = 8;
+
+    private static final float DWARF_MAX_CARRY_WEIGHT = 8.0f;
+    private static final float GOBLIN_MAX_CARRY_WEIGHT = 12.0f;
+    private static final float DEFAULT_MAX_CARRY_WEIGHT = 10.0f;
+
     // ---------------- Ability definitions ----------------------
 
     /**
@@ -175,9 +184,9 @@ public class CharacterRules {
         }
 
         return switch (avatarClass) {
-            case "DWARF" -> 8.0f;
-            case "GOBLIN" -> 12.0f;
-            default -> 10.0f;
+            case "DWARF" -> DWARF_MAX_CARRY_WEIGHT;
+            case "GOBLIN" -> GOBLIN_MAX_CARRY_WEIGHT;
+            default -> DEFAULT_MAX_CARRY_WEIGHT;
         };
     }
 
@@ -212,7 +221,7 @@ public class CharacterRules {
     private static void healAdventurer(Player player) {
         player.addHealthPoints(2);
 
-        if (player.getLevel() < 3) {
+        if (player.getLevel() < ADVENTURER_FULL_HEAL_LEVEL) {
             player.addHealthPoints(-1);
         }
     }
@@ -220,18 +229,23 @@ public class CharacterRules {
     private static void healDwarf(Player player) {
         player.addHealthPoints(1);
 
-        if (player.hasItem("Holy Elixir")) {
+        if (player.hasItem(ItemType.HOLY_ELIXIR)) {
             player.addHealthPoints(1);
         }
 
     }
 
+    /**
+     * The Magic Bow bonus is calculated after the base healing.
+     * Integer division preserves the original healing rule.
+     */
     private static void healArcher(Player player) {
         player.addHealthPoints(1);
 
-        if (player.hasItem("Magic Bow")) {
+        if (player.hasItem(ItemType.MAGIC_BOW)) {
+            int bonusHealth = player.getCurrentHealthPoints()
+                    / MAGIC_BOW_HEAL_DIVISOR - 1;
 
-            int bonusHealth = player.getCurrentHealthPoints() / 8 - 1;
             player.addHealthPoints(bonusHealth);
         }
     }

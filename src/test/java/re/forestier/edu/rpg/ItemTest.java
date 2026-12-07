@@ -4,10 +4,11 @@ package re.forestier.edu.rpg;
 import org.junit.jupiter.api.Test;
 import re.forestier.edu.rpg.Item;
 
+import java.util.Map;
+
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.*;
 import static org.junit.jupiter.api.Assertions.*;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class ItemTest {
 
@@ -15,7 +16,7 @@ public class ItemTest {
 
     @Test
     void testItemProperties() {
-        Item item = new Item("Lookout Ring");
+        Item item = new Item(ItemType.LOOKOUT_RING);
 
         assertThat(item.getName(), is("Lookout Ring"));
         assertThat(item.getDescription(), is("Prevents surprise attacks"));
@@ -25,21 +26,20 @@ public class ItemTest {
 
     @Test
     void testKnownItemsHaveValidProperties() {
-        String[] itemNames = {
-                "Lookout Ring",
-                "Scroll of Stupidity",
-                "Draupnir",
-                "Magic Charm",
-                "Rune Staff of Curse",
-                "Combat Edge",
-                "Holy Elixir",
-                "Magic Bow"
-        };
+        Map<ItemType, String> expectedNames = Map.of(
+                ItemType.LOOKOUT_RING, "Lookout Ring",
+                ItemType.SCROLL_OF_STUPIDITY, "Scroll of Stupidity",
+                ItemType.DRAUPNIR, "Draupnir",
+                ItemType.MAGIC_CHARM, "Magic Charm",
+                ItemType.RUNE_STAFF_OF_CURSE, "Rune Staff of Curse",
+                ItemType.COMBAT_EDGE, "Combat Edge",
+                ItemType.HOLY_ELIXIR, "Holy Elixir",
+                ItemType.MAGIC_BOW, "Magic Bow");
 
-        for (String name : itemNames) {
-            Item item = new Item(name);
+        for (ItemType type : ItemType.values()) {
+            Item item = new Item(type);
 
-            assertThat(item.getName(), is(name));
+            assertThat(item.getName(), is(expectedNames.get(type)));
             assertFalse(item.getDescription().isBlank());
             assertTrue(item.getWeight() >= 0.1f);
             assertTrue(item.getValue() > 0);
@@ -47,21 +47,7 @@ public class ItemTest {
     }
 
     @Test
-    void testUnknownItemRejected() {
-        String[] invalidNames = { "Unknown Sword", "" };
-
-        for (String name : invalidNames) {
-            try {
-                new Item(name);
-                fail("Invalid item accepted: " + name);
-            } catch (IllegalArgumentException expected) {
-                // Expected: invalid item names are rejected.
-            }
-        }
-    }
-
-    @Test
-    void testItemWithNullName() {
+    void testItemWithNullType() {
         assertThrows(
                 IllegalArgumentException.class,
                 () -> new Item(null));
