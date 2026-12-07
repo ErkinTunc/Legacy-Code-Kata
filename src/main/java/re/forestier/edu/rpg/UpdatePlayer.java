@@ -104,7 +104,7 @@ public class UpdatePlayer {
 
     private static void applyHealthRegeneration(Player player) {
         if (player.getCurrentHealthPoints() < player.getMaxHealthPoints() / 2) {
-            CharacterRules.healByAvatarClass(player);
+            player.regenerateHealth();
         }
     }
 

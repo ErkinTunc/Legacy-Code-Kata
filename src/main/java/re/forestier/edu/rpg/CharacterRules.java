@@ -209,50 +209,7 @@ public class CharacterRules {
      * @param player the player whose health points may be updated
      */
     public static void healByAvatarClass(Player player) {
-        switch (player.getAvatarClass()) {
-            case "ADVENTURER" -> healAdventurer(player);
-            case "DWARF" -> healDwarf(player);
-            case "ARCHER" -> healArcher(player);
-            case "GOBLIN" -> healGoblin(player);
-            default -> {
-            }
-        }
-    }
-
-    private static void healAdventurer(Player player) {
-        player.addHealthPoints(2);
-
-        if (player.getLevel() < ADVENTURER_FULL_HEAL_LEVEL) {
-            player.addHealthPoints(-1);
-        }
-    }
-
-    private static void healDwarf(Player player) {
-        player.addHealthPoints(1);
-
-        if (player.hasItem(ItemType.HOLY_ELIXIR)) {
-            player.addHealthPoints(1);
-        }
-
-    }
-
-    /**
-     * The Magic Bow bonus is calculated after the base healing.
-     * Integer division preserves the original healing rule.
-     */
-    private static void healArcher(Player player) {
-        player.addHealthPoints(1);
-
-        if (player.hasItem(ItemType.MAGIC_BOW)) {
-            int bonusHealth = player.getCurrentHealthPoints()
-                    / MAGIC_BOW_HEAL_DIVISOR - 1;
-
-            player.addHealthPoints(bonusHealth);
-        }
-    }
-
-    private static void healGoblin(Player player) {
-        player.addHealthPoints(2);
+        player.regenerateHealth();
     }
 
 }

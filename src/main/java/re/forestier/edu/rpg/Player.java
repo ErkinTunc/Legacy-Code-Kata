@@ -213,6 +213,10 @@ public class Player {
         return currentHealthPoints;
     }
 
+    void regenerateHealth() {
+        addHealthPoints(capabilities.calculateHealing(this));
+    }
+
     // --- XP Level Methods ---
 
     public int getXp() {
