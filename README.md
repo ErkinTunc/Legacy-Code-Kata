@@ -1,18 +1,35 @@
 # Legacy Code Kata
 
-A Java RPG kata project for the **Advanced Software Engineering** course at **ISIMA**.
+A Java refactoring project for the **Advanced Software Engineering** course at **ISIMA**.
 
-The goal was to improve an existing Java codebase. I started by testing its behavior, then refactored the code, fixed known bugs, and added new features.
+The goal was to improve an existing RPG codebase without breaking its behavior. I started by testing the code, then refactored its architecture, fixed known bugs, and added new features.
+
+<div align="center">
+  <img src="docs/imgs/legacy-refactoring.png"
+       alt="Architecture Before and After Refactoring"
+       width="800">
+</div>
 
 ## What I Worked On
 
-- Added JUnit 5 tests and ApprovalTests to protect existing behavior
+**Refactoring & Architecture**
+
 - Refactored the code by encapsulating player data and separating RPG logic from display
+- Applied Strategy and Simple Factory to separate character-specific rules
+- Replaced string-based identifiers and nested maps with enums and `EnumMap`
+
+**Testing & Code Quality**
+
+- Added JUnit 5 tests and ApprovalTests to protect existing behavior
 - Fixed Adventurer level-2 abilities and skipped-level progression bugs
+- Used JaCoCo and PIT to evaluate test quality, with GitHub Actions for automated builds and tests
+
+**New Features**
+
 - Added the Goblin character, item objects, selling and inventory weight limits
 - Extended player level progression from level 5 to level 8
 - Implemented Markdown player summaries using TDD
-- Used JaCoCo and PIT to evaluate test quality, with GitHub Actions for automated builds and tests
+- Added an interactive console for player progression and text/Markdown display
 
 ## Example: Fixing Level Progression
 
@@ -22,15 +39,23 @@ Before the fix, skipping multiple levels at once could cause players to miss som
 
 I fixed this by applying ability updates for every level reached and added JUnit tests to verify the behavior.
 
-[Implementation](src/main/java/re/forestier/edu/rpg/UpdatePlayer.java) | [Tests](src/test/java/re/forestier/edu/rpg/UpdatePlayerTest.java)
+[Implementation](src/main/java/re/forestier/edu/rpg/PlayerUpdater.java) | [Tests](src/test/java/re/forestier/edu/rpg/UpdatePlayerTest.java)
 
 ## Test Results
 
-| Tool | Result |
-|---|---|
-| JUnit | 75 tests passed |
-| JaCoCo | 95% instruction, 96% branch coverage |
-| PIT | 95% mutation coverage, 98% test strength |
+<div align="center">
+
+<div align="center">
+  <img src="docs/imgs/test_results_table_cropped.png"
+       alt="Test Results"
+       width="350">
+</div>
+
+Both plain-text and Markdown Golden Master tests pass.
+
+[Full test reports](https://github.com/ErkinTunc/Legacy-Code-Kata/releases)
+
+</div>
 
 ## Quick Start
 
