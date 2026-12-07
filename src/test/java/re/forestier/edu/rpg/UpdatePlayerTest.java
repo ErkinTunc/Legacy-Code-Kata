@@ -147,8 +147,8 @@ public class UpdatePlayerTest {
         assertThat(result, is(true));
         assertThat(player1.getInventory().size(), is(1)); // Add a random item
 
-        assertThat(player1.getAbilities().get("INT"), is(2));
-        assertThat(player1.getAbilities().get("CHA"), is(3));
+        assertThat(player1.getAbilities().get(Ability.INT), is(2));
+        assertThat(player1.getAbilities().get(Ability.CHA), is(3));
     }
 
     @Test
@@ -156,8 +156,8 @@ public class UpdatePlayerTest {
         UpdatePlayer.addXp(player1, 27);
 
         assertThat(player1.getLevel(), is(3));
-        assertThat(player1.getAbilities().get("ATK"), is(5));
-        assertThat(player1.getAbilities().get("ALC"), is(1));
+        assertThat(player1.getAbilities().get(Ability.ATK), is(5));
+        assertThat(player1.getAbilities().get(Ability.ALC), is(1));
     }
 
     @Test
@@ -172,11 +172,11 @@ public class UpdatePlayerTest {
 
         assertThat(adventurer.getAbilities(),
                 is(Map.of(
-                        "INT", 2,
-                        "ATK", 5,
-                        "CHA", 3,
-                        "ALC", 1,
-                        "DEF", 3)));
+                        Ability.INT, 2,
+                        Ability.ATK, 5,
+                        Ability.CHA, 3,
+                        Ability.ALC, 1,
+                        Ability.DEF, 3)));
     }
 
     @Test
@@ -188,11 +188,11 @@ public class UpdatePlayerTest {
         assertThat(archer.getLevel(), is(2));
         assertThat(archer.getAbilities(),
                 is(Map.of(
-                        "INT", 1,
-                        "ATK", 3,
-                        "CHA", 2,
-                        "VIS", 3,
-                        "DEF", 1)));
+                        Ability.INT, 1,
+                        Ability.ATK, 3,
+                        Ability.CHA, 2,
+                        Ability.VIS, 3,
+                        Ability.DEF, 1)));
     }
 
     @Test
@@ -204,10 +204,10 @@ public class UpdatePlayerTest {
         assertThat(dwarf.getLevel(), is(3));
         assertThat(dwarf.getAbilities(),
                 is(Map.of(
-                        "INT", 1,
-                        "ATK", 4,
-                        "ALC", 5,
-                        "DEF", 1)));
+                        Ability.INT, 1,
+                        Ability.ATK, 4,
+                        Ability.ALC, 5,
+                        Ability.DEF, 1)));
     }
 
     @Test
@@ -219,11 +219,11 @@ public class UpdatePlayerTest {
         assertThat(goblin.getLevel(), is(5));
         assertThat(goblin.getAbilities(),
                 is(Map.of(
-                        "INT", 2,
-                        "ATK", 4,
-                        "ALC", 4,
-                        "VIS", 1,
-                        "DEF", 2)));
+                        Ability.INT, 2,
+                        Ability.ATK, 4,
+                        Ability.ALC, 4,
+                        Ability.VIS, 1,
+                        Ability.DEF, 2)));
     }
 
     @Test
