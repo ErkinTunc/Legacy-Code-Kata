@@ -1,8 +1,8 @@
 package re.forestier.edu;
 
-import re.forestier.edu.rpg.UpdatePlayer;
-import re.forestier.edu.affichage.Affichage;
+import re.forestier.edu.rpg.PlayerUpdater;
 import re.forestier.edu.characters.CharacterType;
+import re.forestier.edu.formatting.TextFormatter;
 import re.forestier.edu.rpg.Player;
 
 import java.util.ArrayList;
@@ -29,13 +29,13 @@ public class Main {
 
         firstPlayer.addGameMoney(400);
 
-        UpdatePlayer.addXp(firstPlayer, 15);
-        System.out.println(Affichage.getPlayerSummary(firstPlayer));
+        PlayerUpdater.addXp(firstPlayer, 15);
+        System.out.println(TextFormatter.getPlayerSummary(firstPlayer));
 
         System.out.println("------------------");
 
-        UpdatePlayer.addXp(firstPlayer, 20);
-        System.out.println(Affichage.getPlayerSummary(firstPlayer));
+        PlayerUpdater.addXp(firstPlayer, 20);
+        System.out.println(TextFormatter.getPlayerSummary(firstPlayer));
     }
 
 }

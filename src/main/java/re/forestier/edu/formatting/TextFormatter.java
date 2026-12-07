@@ -1,4 +1,4 @@
-package re.forestier.edu.affichage;
+package re.forestier.edu.formatting;
 
 import re.forestier.edu.items.Item;
 import re.forestier.edu.rpg.Player;
@@ -9,7 +9,7 @@ import re.forestier.edu.rpg.Player;
  *
  * @author Erkin Tunc Boya
  */
-public class Affichage {
+public class TextFormatter {
 
     /**
      * Builds a plain-text summary containing player information,

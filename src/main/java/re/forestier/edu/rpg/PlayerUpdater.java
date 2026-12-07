@@ -2,7 +2,6 @@ package re.forestier.edu.rpg;
 
 import java.util.Arrays;
 import java.util.List;
-import java.util.HashMap;
 import java.util.Random;
 
 import re.forestier.edu.items.Item;
@@ -14,7 +13,7 @@ import re.forestier.edu.items.ItemType;
  *
  * @author Erkin Tunc Boya
  */
-public class UpdatePlayer {
+public class PlayerUpdater {
 
     // ---------------- Constant -------------------
 

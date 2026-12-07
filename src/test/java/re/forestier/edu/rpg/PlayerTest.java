@@ -329,7 +329,7 @@ public class PlayerTest {
     // ----------- XP and Level Tests -----------
 
     private void checkLevel(int xpToAdd, int expectedLevel) {
-        UpdatePlayer.addXp(player1, xpToAdd);
+        PlayerUpdater.addXp(player1, xpToAdd);
         assertThat(player1.getLevel(), is(expectedLevel));
     }
 
@@ -400,7 +400,7 @@ public class PlayerTest {
     @Test
     @DisplayName("Experience increases after adding XP")
     void testGetXpAfterAddingXp() {
-        UpdatePlayer.addXp(player1, 5);
+        PlayerUpdater.addXp(player1, 5);
 
         assertThat(player1.getXp(), is(5));
     }
