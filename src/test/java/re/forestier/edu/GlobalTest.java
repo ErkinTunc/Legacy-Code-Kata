@@ -8,6 +8,7 @@ import org.junit.jupiter.api.Test;
 import re.forestier.edu.rpg.Player;
 import re.forestier.edu.rpg.PlayerUpdater;
 import re.forestier.edu.characters.CharacterType;
+import re.forestier.edu.formatting.MarkdownFormatter;
 import re.forestier.edu.formatting.TextFormatter;
 import re.forestier.edu.items.Item;
 
@@ -39,6 +40,16 @@ public class GlobalTest {
         clearInventory(player1);
 
         verify(TextFormatter.getPlayerSummary(player1));
+    }
+
+    @Test
+    @DisplayName("Markdown player summary matches the Golden Master")
+    void testMarkdownSummary() {
+        PlayerUpdater.addXp(player1, 20);
+
+        clearInventory(player1);
+
+        verify(MarkdownFormatter.getPlayerSummary(player1));
     }
 
     // -------- Helper Methods ----------
