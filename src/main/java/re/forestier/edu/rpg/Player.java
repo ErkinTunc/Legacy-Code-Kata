@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Map;
 
 import re.forestier.edu.characters.Capabilities;
+import re.forestier.edu.characters.CharacterType;
 
 /**
  * Class represents an RPG player. It stores player information, manages
@@ -18,8 +19,8 @@ import re.forestier.edu.characters.Capabilities;
 public class Player {
     private String playerName;
     private String avatarName;
-    private String avatarClass;
 
+    private CharacterType characterType;
     private Capabilities capabilities;
 
     private Integer gameMoney;
@@ -41,15 +42,17 @@ public class Player {
     // ----------- Constructor ----------------
 
     /**
-     * Creates a player with starting values.
-     * If the avatar class is invalid, the constructor stops
-     * without initializing the player's fields.
+     * Creates a player with the abilities and rules of the selected character type.
+     * The starting inventory must respect the character's carrying capacity.
      *
-     * @param playerName  The player's real name
-     * @param avatarName  The in-game character name
-     * @param avatarClass The avatar class name
-     * @param gameMoney   The starting in-game money
-     * @param inventory   The starting in-game inventory
+     * @param playerName  the player's real name
+     * @param avatarName  the character's in-game name
+     * @param avatarClass the character type name
+     * @param gameMoney   the starting amount of money
+     * @param inventory   the starting inventory
+     * @throws IllegalArgumentException if the character type is invalid
+     *                                  or the starting inventory exceeds the
+     *                                  carrying capacity
      */
     public Player(
             String playerName,
@@ -58,25 +61,22 @@ public class Player {
             int gameMoney,
             ArrayList<Item> inventory) {
 
-        // TODO : soit enum - soit une heritahe avec 4 classe
-        if (avatarClass == null || !CharacterRules.isValidAvatarClass(avatarClass)) {
-            throw new IllegalArgumentException("Unknown avatar class: " + avatarClass);
-        }
+        this.characterType = CharacterType.fromName(avatarClass);
 
         this.playerName = playerName;
         this.avatarName = avatarName;
-        this.avatarClass = avatarClass;
         this.gameMoney = gameMoney;
 
-        this.capabilities = CharacterRules.createCapabilities(avatarClass);
+        this.capabilities = CharacterRules.createCapabilities(characterType);
 
         for (Item item : inventory) {
             if (!addItem(item)) {
-                throw new IllegalArgumentException("Starting inventory exceeds carry capacity");
+                throw new IllegalArgumentException(
+                        "Starting inventory exceeds carry capacity");
             }
         }
 
-        this.abilities = CharacterRules.getInitialAbilities(avatarClass);
+        this.abilities = CharacterRules.getInitialAbilities(characterType.name());
     }
 
     // ----------- Public Methods ----------------
@@ -194,7 +194,7 @@ public class Player {
     }
 
     public String getAvatarClass() {
-        return avatarClass;
+        return characterType.name();
     }
 
     // --- GameMoney Methods ---

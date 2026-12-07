@@ -8,6 +8,7 @@ import re.forestier.edu.characters.Dwarf;
 import re.forestier.edu.characters.Goblin;
 
 import re.forestier.edu.characters.Capabilities;
+import re.forestier.edu.characters.CharacterType;
 
 /**
  * The class defines character abilities for each character class at each level
@@ -180,24 +181,13 @@ public class CharacterRules {
         return getLevelAbilities(avatarClass, 1);
     }
 
-    static Capabilities createCapabilities(String avatarClass) {
-        return switch (avatarClass) {
-            case "ADVENTURER" -> new Adventurer();
-            case "ARCHER" -> new Archer();
-            case "DWARF" -> new Dwarf();
-            case "GOBLIN" -> new Goblin();
-            default -> throw new IllegalArgumentException(
-                    "Unknown avatar class: " + avatarClass);
+    static Capabilities createCapabilities(CharacterType type) {
+        return switch (type) {
+            case ADVENTURER -> new Adventurer();
+            case ARCHER -> new Archer();
+            case DWARF -> new Dwarf();
+            case GOBLIN -> new Goblin();
         };
-    }
-
-    // ------------------ Character validation ------------------------
-
-    static boolean isValidAvatarClass(String avatarClass) {
-        return avatarClass.equals("ARCHER")
-                || avatarClass.equals("ADVENTURER")
-                || avatarClass.equals("DWARF")
-                || avatarClass.equals("GOBLIN");
     }
 
     // ------------------ Healing rules ------------------------
