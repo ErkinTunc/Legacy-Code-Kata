@@ -5,6 +5,9 @@ import java.util.List;
 import java.util.HashMap;
 import java.util.Random;
 
+import re.forestier.edu.items.Item;
+import re.forestier.edu.items.ItemType;
+
 /**
  * This class manages updates to the player's attributes,
  * level progression, health regeneration, and abilities.

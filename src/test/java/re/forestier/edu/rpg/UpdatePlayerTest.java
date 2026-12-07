@@ -3,8 +3,9 @@ package re.forestier.edu.rpg;
 import org.junit.jupiter.api.*;
 
 import re.forestier.edu.rpg.UpdatePlayer;
+import re.forestier.edu.items.Item;
+import re.forestier.edu.items.ItemType;
 import re.forestier.edu.rpg.Player;
-import re.forestier.edu.rpg.Item;
 
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;

@@ -8,6 +8,8 @@ import java.util.Map;
 
 import re.forestier.edu.characters.Capabilities;
 import re.forestier.edu.characters.CharacterType;
+import re.forestier.edu.items.Item;
+import re.forestier.edu.items.ItemType;
 
 /**
  * Class represents an RPG player. It stores player information, manages

@@ -2,7 +2,9 @@
 package re.forestier.edu.rpg;
 
 import org.junit.jupiter.api.Test;
-import re.forestier.edu.rpg.Item;
+
+import re.forestier.edu.items.Item;
+import re.forestier.edu.items.ItemType;
 
 import java.util.Map;
 

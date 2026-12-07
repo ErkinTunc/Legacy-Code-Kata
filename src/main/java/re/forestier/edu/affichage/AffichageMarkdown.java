@@ -1,6 +1,6 @@
 package re.forestier.edu.affichage;
 
-import re.forestier.edu.rpg.Item;
+import re.forestier.edu.items.Item;
 import re.forestier.edu.rpg.Player;
 
 /**

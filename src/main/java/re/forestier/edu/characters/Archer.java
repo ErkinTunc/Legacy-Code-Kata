@@ -2,7 +2,7 @@ package re.forestier.edu.characters;
 
 import java.util.HashMap;
 
-import re.forestier.edu.rpg.ItemType;
+import re.forestier.edu.items.ItemType;
 import re.forestier.edu.rpg.Player;
 
 public class Archer implements Capabilities {

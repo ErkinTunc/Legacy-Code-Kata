@@ -1,4 +1,4 @@
-package re.forestier.edu.rpg;
+package re.forestier.edu.items;
 
 /**
  * Defines the available item types and their shared properties.
