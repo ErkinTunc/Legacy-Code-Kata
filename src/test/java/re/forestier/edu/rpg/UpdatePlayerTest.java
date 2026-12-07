@@ -3,6 +3,12 @@ package re.forestier.edu.rpg;
 import org.junit.jupiter.api.*;
 
 import re.forestier.edu.rpg.UpdatePlayer;
+import re.forestier.edu.characters.Ability;
+import re.forestier.edu.characters.Adventurer;
+import re.forestier.edu.characters.Archer;
+import re.forestier.edu.characters.Capabilities;
+import re.forestier.edu.characters.Dwarf;
+import re.forestier.edu.characters.Goblin;
 import re.forestier.edu.items.Item;
 import re.forestier.edu.items.ItemType;
 import re.forestier.edu.rpg.Player;
@@ -61,88 +67,64 @@ public class UpdatePlayerTest {
 
     @Test
     void testAdventurerAbilities() {
-        var abilities = UpdatePlayer.abilitiesPerTypeAndLevel()
-                .get("ADVENTURER");
+        Capabilities adventurer = new Adventurer();
 
-        assertThat(abilities.get(1),
-                is(Map.of("INT", 1, "DEF", 1,
-                        "ATK", 3, "CHA", 2)));
+        assertThat(adventurer.getAbilitiesForLevel(1),
+                is(Map.of(Ability.INT, 1, Ability.DEF, 1, Ability.ATK, 3, Ability.CHA, 2)));
 
-        assertThat(abilities.get(2),
-                is(Map.of("INT", 2, "CHA", 3)));
+        assertThat(adventurer.getAbilitiesForLevel(2), is(Map.of(Ability.INT, 2, Ability.CHA, 3)));
 
-        assertThat(abilities.get(3),
-                is(Map.of("ATK", 5, "ALC", 1)));
+        assertThat(adventurer.getAbilitiesForLevel(3), is(Map.of(Ability.ATK, 5, Ability.ALC, 1)));
 
-        assertThat(abilities.get(4),
-                is(Map.of("DEF", 3)));
+        assertThat(adventurer.getAbilitiesForLevel(4), is(Map.of(Ability.DEF, 3)));
 
-        assertThat(abilities.get(5),
-                is(Map.of("VIS", 1, "DEF", 4)));
+        assertThat(adventurer.getAbilitiesForLevel(5), is(Map.of(Ability.VIS, 1, Ability.DEF, 4)));
     }
 
     @Test
     void testArcherAbilities() {
-        var abilities = UpdatePlayer.abilitiesPerTypeAndLevel()
-                .get("ARCHER");
+        Capabilities archer = new Archer();
 
-        assertThat(abilities.get(1),
-                is(Map.of("INT", 1, "ATK", 3,
-                        "CHA", 1, "VIS", 3)));
+        assertThat(archer.getAbilitiesForLevel(1),
+                is(Map.of(Ability.INT, 1, Ability.ATK, 3, Ability.CHA, 1, Ability.VIS, 3)));
 
-        assertThat(abilities.get(2),
-                is(Map.of("DEF", 1, "CHA", 2)));
+        assertThat(archer.getAbilitiesForLevel(2), is(Map.of(Ability.DEF, 1, Ability.CHA, 2)));
 
-        assertThat(abilities.get(3),
-                is(Map.of("ATK", 3)));
+        assertThat(archer.getAbilitiesForLevel(3), is(Map.of(Ability.ATK, 3)));
 
-        assertThat(abilities.get(4),
-                is(Map.of("DEF", 2)));
+        assertThat(archer.getAbilitiesForLevel(4), is(Map.of(Ability.DEF, 2)));
 
-        assertThat(abilities.get(5),
-                is(Map.of("ATK", 4)));
+        assertThat(archer.getAbilitiesForLevel(5), is(Map.of(Ability.ATK, 4)));
     }
 
     @Test
     void testDwarfAbilities() {
-        var abilities = UpdatePlayer.abilitiesPerTypeAndLevel()
-                .get("DWARF");
+        Capabilities dwarf = new Dwarf();
 
-        assertThat(abilities.get(1),
-                is(Map.of("ALC", 4, "INT", 1, "ATK", 3)));
+        assertThat(dwarf.getAbilitiesForLevel(1), is(Map.of(Ability.ALC, 4, Ability.INT, 1, Ability.ATK, 3)));
 
-        assertThat(abilities.get(2),
-                is(Map.of("DEF", 1, "ALC", 5)));
+        assertThat(dwarf.getAbilitiesForLevel(2), is(Map.of(Ability.DEF, 1, Ability.ALC, 5)));
 
-        assertThat(abilities.get(3),
-                is(Map.of("ATK", 4)));
+        assertThat(dwarf.getAbilitiesForLevel(3), is(Map.of(Ability.ATK, 4)));
 
-        assertThat(abilities.get(4),
-                is(Map.of("DEF", 2)));
+        assertThat(dwarf.getAbilitiesForLevel(4), is(Map.of(Ability.DEF, 2)));
 
-        assertThat(abilities.get(5),
-                is(Map.of("CHA", 1)));
+        assertThat(dwarf.getAbilitiesForLevel(5), is(Map.of(Ability.CHA, 1)));
     }
 
     @Test
     void testGoblinAbilities() {
-        var abilities = UpdatePlayer.abilitiesPerTypeAndLevel()
-                .get("GOBLIN");
+        Capabilities goblin = new Goblin();
 
-        assertThat(abilities.get(1),
-                is(Map.of("INT", 2, "ATK", 2, "ALC", 1)));
+        assertThat(goblin.getAbilitiesForLevel(1), is(Map.of(Ability.INT, 2, Ability.ATK, 2, Ability.ALC, 1)));
 
-        assertThat(abilities.get(2),
-                is(Map.of("ATK", 3, "ALC", 4)));
+        assertThat(goblin.getAbilitiesForLevel(2), is(Map.of(Ability.ATK, 3, Ability.ALC, 4)));
 
-        assertThat(abilities.get(3),
-                is(Map.of("VIS", 1)));
+        assertThat(goblin.getAbilitiesForLevel(3), is(Map.of(Ability.VIS, 1)));
 
-        assertThat(abilities.get(4),
-                is(Map.of("DEF", 1)));
+        assertThat(goblin.getAbilitiesForLevel(4), is(Map.of(Ability.DEF, 1)));
 
-        assertThat(abilities.get(5),
-                is(Map.of("DEF", 2, "ATK", 4)));
+        assertThat(goblin.getAbilitiesForLevel(5), is(Map.of(Ability.DEF, 2, Ability.ATK, 4)));
     }
 
     // ----------- XP & Level Progression -------------------------
@@ -254,7 +236,8 @@ public class UpdatePlayerTest {
             Player player = createPlayer(avatarClass);
 
             UpdatePlayer.addXp(player, 111);
-            Map<String, Integer> level5Abilities = Map.copyOf(player.getAbilities());
+
+            Map<Ability, Integer> level5Abilities = Map.copyOf(player.getAbilities());
 
             UpdatePlayer.addXp(player, 835);
 

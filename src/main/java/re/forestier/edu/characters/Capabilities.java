@@ -1,6 +1,6 @@
 package re.forestier.edu.characters;
 
-import java.util.HashMap;
+import java.util.Map;
 import re.forestier.edu.rpg.Player;
 
 /**
@@ -12,5 +12,12 @@ public interface Capabilities {
 
     int calculateHealing(Player player);
 
-    HashMap<Integer, HashMap<String, Integer>> getAbilitiesByLevel();
+    /**
+     * Returns the ability updates for the given level.
+     * Returns an empty map if no updates are defined.
+     *
+     * @param level the character level
+     * @return the abilities to update
+     */
+    Map<Ability, Integer> getAbilitiesForLevel(int level);
 }

@@ -2,9 +2,11 @@ package re.forestier.edu.rpg;
 
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
+import java.util.EnumMap;
+import re.forestier.edu.characters.Ability;
 
 import re.forestier.edu.characters.Capabilities;
 import re.forestier.edu.characters.CharacterType;
@@ -31,7 +33,7 @@ public class Player {
     private int currentHealthPoints;
     private int xp;
 
-    private HashMap<String, Integer> abilities;
+    private Map<Ability, Integer> abilities;
     private final ArrayList<Item> inventory = new ArrayList<>();
 
     // ----------- Constants ----------------
@@ -78,7 +80,8 @@ public class Player {
             }
         }
 
-        this.abilities = capabilities.getAbilitiesByLevel().get(1);
+        this.abilities = new EnumMap<>(Ability.class);
+        this.abilities.putAll(capabilities.getAbilitiesForLevel(1));
     }
 
     // ----------- Public Methods ----------------
@@ -172,11 +175,7 @@ public class Player {
     // --- Ability Methods ---
 
     void updateAbilitiesForLevel(int level) {
-        Map<String, Integer> newAbilities = capabilities.getAbilitiesByLevel().get(level);
-
-        if (newAbilities != null) {
-            abilities.putAll(newAbilities);
-        }
+        abilities.putAll(capabilities.getAbilitiesForLevel(level));
     }
 
     // ---------- Setters -----------------
@@ -252,7 +251,7 @@ public class Player {
      *
      * @return an unmodifiable view of the player's abilities
      */
-    public Map<String, Integer> getAbilities() {
+    public Map<Ability, Integer> getAbilities() {
         return Collections.unmodifiableMap(abilities);
     }
 

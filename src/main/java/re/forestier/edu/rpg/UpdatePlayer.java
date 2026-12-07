@@ -25,15 +25,6 @@ public class UpdatePlayer {
     // ---------------- Public API -------------------
 
     /**
-     * Kept for compatibility with existing callers and tests.
-     *
-     * @return a map of character abilities for each class and level
-     */
-    public static HashMap<String, HashMap<Integer, HashMap<String, Integer>>> abilitiesPerTypeAndLevel() {
-        return CharacterRules.abilitiesPerTypeAndLevel();
-    }
-
-    /**
      * If the player levels up with the given XP, they get a new random item and
      * receive updated abilities.
      *

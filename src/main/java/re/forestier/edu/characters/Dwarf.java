@@ -1,6 +1,7 @@
 package re.forestier.edu.characters;
 
 import java.util.HashMap;
+import java.util.Map;
 
 import re.forestier.edu.items.ItemType;
 import re.forestier.edu.rpg.Player;
@@ -24,33 +25,14 @@ public class Dwarf implements Capabilities {
     }
 
     @Override
-    public HashMap<Integer, HashMap<String, Integer>> getAbilitiesByLevel() {
-
-        HashMap<Integer, HashMap<String, Integer>> abilitiesByLevel = new HashMap<>();
-
-        HashMap<String, Integer> dwarfLevel1 = new HashMap<>();
-        dwarfLevel1.put("ALC", 4);
-        dwarfLevel1.put("INT", 1);
-        dwarfLevel1.put("ATK", 3);
-        abilitiesByLevel.put(1, dwarfLevel1);
-
-        HashMap<String, Integer> dwarfLevel2 = new HashMap<>();
-        dwarfLevel2.put("DEF", 1);
-        dwarfLevel2.put("ALC", 5);
-        abilitiesByLevel.put(2, dwarfLevel2);
-
-        HashMap<String, Integer> dwarfLevel3 = new HashMap<>();
-        dwarfLevel3.put("ATK", 4);
-        abilitiesByLevel.put(3, dwarfLevel3);
-
-        HashMap<String, Integer> dwarfLevel4 = new HashMap<>();
-        dwarfLevel4.put("DEF", 2);
-        abilitiesByLevel.put(4, dwarfLevel4);
-
-        HashMap<String, Integer> dwarfLevel5 = new HashMap<>();
-        dwarfLevel5.put("CHA", 1);
-        abilitiesByLevel.put(5, dwarfLevel5);
-
-        return abilitiesByLevel;
+    public Map<Ability, Integer> getAbilitiesForLevel(int level) {
+        return switch (level) {
+            case 1 -> Map.of(Ability.ALC, 4, Ability.INT, 1, Ability.ATK, 3);
+            case 2 -> Map.of(Ability.DEF, 1, Ability.ALC, 5);
+            case 3 -> Map.of(Ability.ATK, 4);
+            case 4 -> Map.of(Ability.DEF, 2);
+            case 5 -> Map.of(Ability.CHA, 1);
+            default -> Map.of();
+        };
     }
 }

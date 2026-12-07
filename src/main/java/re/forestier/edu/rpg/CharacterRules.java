@@ -25,37 +25,7 @@ public class CharacterRules {
 
     // ---------------- Ability definitions ----------------------
 
-    /**
-     * @return a map of character classes, where each class has its own levels
-     *         and each level contains its abilities
-     */
-    public static HashMap<String, HashMap<Integer, HashMap<String, Integer>>> abilitiesPerTypeAndLevel() {
-
-        HashMap<String, HashMap<Integer, HashMap<String, Integer>>> abilities = new HashMap<>();
-
-        for (CharacterType type : CharacterType.values()) {
-            abilities.put(
-                    type.name(),
-                    createCapabilities(type).getAbilitiesByLevel());
-        }
-
-        return abilities;
-    }
-
     // ------------------ Getters ------------------------
-
-    static HashMap<String, Integer> getLevelAbilities(
-            String avatarClass, int level) {
-
-        return abilitiesPerTypeAndLevel()
-                .get(avatarClass)
-                .get(level);
-    }
-
-    static HashMap<String, Integer> getInitialAbilities(
-            String avatarClass) {
-        return getLevelAbilities(avatarClass, 1);
-    }
 
     static Capabilities createCapabilities(CharacterType type) {
         return switch (type) {

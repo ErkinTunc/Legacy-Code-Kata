@@ -1,6 +1,7 @@
 package re.forestier.edu.characters;
 
 import java.util.HashMap;
+import java.util.Map;
 
 import re.forestier.edu.items.ItemType;
 import re.forestier.edu.rpg.Player;
@@ -31,34 +32,14 @@ public class Archer implements Capabilities {
     }
 
     @Override
-    public HashMap<Integer, HashMap<String, Integer>> getAbilitiesByLevel() {
-
-        HashMap<Integer, HashMap<String, Integer>> abilitiesByLevel = new HashMap<>();
-
-        HashMap<String, Integer> archerLevel1 = new HashMap<>();
-        archerLevel1.put("INT", 1);
-        archerLevel1.put("ATK", 3);
-        archerLevel1.put("CHA", 1);
-        archerLevel1.put("VIS", 3);
-        abilitiesByLevel.put(1, archerLevel1);
-
-        HashMap<String, Integer> archerLevel2 = new HashMap<>();
-        archerLevel2.put("DEF", 1);
-        archerLevel2.put("CHA", 2);
-        abilitiesByLevel.put(2, archerLevel2);
-
-        HashMap<String, Integer> archerLevel3 = new HashMap<>();
-        archerLevel3.put("ATK", 3);
-        abilitiesByLevel.put(3, archerLevel3);
-
-        HashMap<String, Integer> archerLevel4 = new HashMap<>();
-        archerLevel4.put("DEF", 2);
-        abilitiesByLevel.put(4, archerLevel4);
-
-        HashMap<String, Integer> archerLevel5 = new HashMap<>();
-        archerLevel5.put("ATK", 4);
-        abilitiesByLevel.put(5, archerLevel5);
-
-        return abilitiesByLevel;
+    public Map<Ability, Integer> getAbilitiesForLevel(int level) {
+        return switch (level) {
+            case 1 -> Map.of(Ability.INT, 1, Ability.ATK, 3, Ability.CHA, 1, Ability.VIS, 3);
+            case 2 -> Map.of(Ability.DEF, 1, Ability.CHA, 2);
+            case 3 -> Map.of(Ability.ATK, 3);
+            case 4 -> Map.of(Ability.DEF, 2);
+            case 5 -> Map.of(Ability.ATK, 4);
+            default -> Map.of();
+        };
     }
 }
