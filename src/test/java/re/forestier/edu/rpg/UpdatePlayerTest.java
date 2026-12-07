@@ -347,7 +347,7 @@ public class UpdatePlayerTest {
     @Test
     void testArcherWithMagicBow() {
         Player archer = createPlayer("ARCHER");
-        Item magicBow = new Item("Magic Bow");
+        Item magicBow = new Item(ItemType.MAGIC_BOW);
 
         boolean itemAdded = archer.addItem(magicBow);
         assertTrue(itemAdded);
@@ -371,7 +371,7 @@ public class UpdatePlayerTest {
     void testDwarfWithHolyElixir() {
         Player dwarf = createPlayer("DWARF");
 
-        Item holyElixir = new Item("Holy Elixir");
+        Item holyElixir = new Item(ItemType.HOLY_ELIXIR);
         dwarf.addItem(holyElixir);
 
         int normalHealing = 1;

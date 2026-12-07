@@ -229,7 +229,7 @@ public class CharacterRules {
     private static void healDwarf(Player player) {
         player.addHealthPoints(1);
 
-        if (player.hasItem("Holy Elixir")) {
+        if (player.hasItem(ItemType.HOLY_ELIXIR)) {
             player.addHealthPoints(1);
         }
 
@@ -242,7 +242,7 @@ public class CharacterRules {
     private static void healArcher(Player player) {
         player.addHealthPoints(1);
 
-        if (player.hasItem("Magic Bow")) {
+        if (player.hasItem(ItemType.MAGIC_BOW)) {
             int bonusHealth = player.getCurrentHealthPoints()
                     / MAGIC_BOW_HEAL_DIVISOR - 1;
 

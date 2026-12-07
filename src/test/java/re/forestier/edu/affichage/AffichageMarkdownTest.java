@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 
 import re.forestier.edu.affichage.AffichageMarkdown;
 import re.forestier.edu.rpg.Item;
+import re.forestier.edu.rpg.ItemType;
 import re.forestier.edu.rpg.Player;
 
 import java.util.ArrayList;
@@ -72,7 +73,7 @@ public class AffichageMarkdownTest {
 
     @Test
     void testMarkdownInventoryWithItem() {
-        Item item = new Item("Lookout Ring");
+        Item item = new Item(ItemType.LOOKOUT_RING);
         assertTrue(player1.addItem(item));
 
         String markdown = AffichageMarkdown.getPlayerSummary(player1);
@@ -83,8 +84,8 @@ public class AffichageMarkdownTest {
 
     @Test
     void testMarkdownInventoryWithMultipleItems() {
-        player1.addItem(new Item("Lookout Ring"));
-        player1.addItem(new Item("Holy Elixir"));
+        player1.addItem(new Item(ItemType.LOOKOUT_RING));
+        player1.addItem(new Item(ItemType.HOLY_ELIXIR));
 
         String markdown = AffichageMarkdown.getPlayerSummary(player1);
 

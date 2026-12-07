@@ -119,9 +119,9 @@ public class Player {
         return true;
     }
 
-    public boolean hasItem(String itemName) {
+    public boolean hasItem(ItemType type) {
         for (Item item : inventory) {
-            if (item.getName().equals(itemName)) {
+            if (item.getType() == type) {
                 return true;
             }
         }

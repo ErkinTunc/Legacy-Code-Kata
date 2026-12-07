@@ -4,7 +4,7 @@ package re.forestier.edu.rpg;
  * Defines the available item types and their shared properties.
  * Each item type has fixed properties shared by all items of that type.
  */
-enum ItemType {
+public enum ItemType {
 
     LOOKOUT_RING(
             "Lookout Ring",

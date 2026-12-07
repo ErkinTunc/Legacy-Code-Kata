@@ -6,6 +6,7 @@ import re.forestier.edu.rpg.UpdatePlayer;
 import re.forestier.edu.rpg.Player;
 import re.forestier.edu.affichage.Affichage;
 import re.forestier.edu.rpg.Item;
+import re.forestier.edu.rpg.ItemType;
 
 import java.util.ArrayList;
 
@@ -74,8 +75,8 @@ public class AffichageTest {
 
     @Test
     void testInventoryWithItems() {
-        player1.addItem(new Item("Magic Bow"));
-        player1.addItem(new Item("Holy Elixir"));
+        player1.addItem(new Item(ItemType.MAGIC_BOW));
+        player1.addItem(new Item(ItemType.HOLY_ELIXIR));
 
         String result = Affichage.getPlayerSummary(player1);
 
