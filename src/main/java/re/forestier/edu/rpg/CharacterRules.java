@@ -2,6 +2,9 @@ package re.forestier.edu.rpg;
 
 import java.util.HashMap;
 
+import re.forestier.edu.characters.Adventurer;
+import re.forestier.edu.characters.Archer;
+import re.forestier.edu.characters.Dwarf;
 import re.forestier.edu.characters.Goblin;
 
 /**
@@ -16,9 +19,6 @@ public class CharacterRules {
 
     private static final int ADVENTURER_FULL_HEAL_LEVEL = 3;
     private static final int MAGIC_BOW_HEAL_DIVISOR = 8;
-
-    private static final float DWARF_MAX_CARRY_WEIGHT = 8.0f;
-    private static final float DEFAULT_MAX_CARRY_WEIGHT = 10.0f;
 
     // ---------------- Ability definitions ----------------------
 
@@ -180,14 +180,13 @@ public class CharacterRules {
 
     static float getMaxCarryWeight(String avatarClass) {
 
-        if (!isValidAvatarClass(avatarClass)) {
-            throw new IllegalArgumentException("Unknown avatar class: " + avatarClass);
-        }
-
         return switch (avatarClass) {
-            case "DWARF" -> DWARF_MAX_CARRY_WEIGHT;
+            case "ADVENTURER" -> new Adventurer().getMaxCarryWeight();
+            case "ARCHER" -> new Archer().getMaxCarryWeight();
+            case "DWARF" -> new Dwarf().getMaxCarryWeight();
             case "GOBLIN" -> new Goblin().getMaxCarryWeight();
-            default -> DEFAULT_MAX_CARRY_WEIGHT;
+            default -> throw new IllegalArgumentException(
+                    "Unknown avatar class: " + avatarClass);
         };
     }
 
