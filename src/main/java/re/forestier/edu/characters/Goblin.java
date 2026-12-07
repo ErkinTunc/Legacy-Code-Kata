@@ -1,6 +1,6 @@
-package re.forestier.edu.rpg;
+package re.forestier.edu.characters;
 
-class Goblin implements Capabilities {
+public class Goblin implements Capabilities {
 
     private static final float MAX_CARRY_WEIGHT = 12.0f;
 

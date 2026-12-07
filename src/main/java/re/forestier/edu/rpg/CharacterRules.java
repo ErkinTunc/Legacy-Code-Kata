@@ -2,6 +2,8 @@ package re.forestier.edu.rpg;
 
 import java.util.HashMap;
 
+import re.forestier.edu.characters.Goblin;
+
 /**
  * The class defines character abilities for each character class at each level
  * and determines the healing rules for each player based on their class.
