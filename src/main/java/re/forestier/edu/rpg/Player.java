@@ -71,7 +71,7 @@ public class Player {
         this.avatarName = avatarName;
         this.gameMoney = gameMoney;
 
-        this.capabilities = CharacterRules.createCapabilities(characterType);
+        this.capabilities = characterType.createCapabilities();
 
         for (Item item : inventory) {
             if (!addItem(item)) {

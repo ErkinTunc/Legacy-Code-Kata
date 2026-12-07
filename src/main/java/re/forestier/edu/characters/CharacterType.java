@@ -24,4 +24,13 @@ public enum CharacterType {
         throw new IllegalArgumentException(
                 "Unknown avatar class: " + name);
     }
+
+    public Capabilities createCapabilities() {
+        return switch (this) {
+            case ADVENTURER -> new Adventurer();
+            case ARCHER -> new Archer();
+            case DWARF -> new Dwarf();
+            case GOBLIN -> new Goblin();
+        };
+    }
 }
