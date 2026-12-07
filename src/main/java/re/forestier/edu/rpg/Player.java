@@ -6,6 +6,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import re.forestier.edu.characters.Capabilities;
+
 /**
  * Class represents an RPG player. It stores player information, manages
  * in-game money, tracks the player's level, and contains abilities
@@ -17,6 +19,8 @@ public class Player {
     private String playerName;
     private String avatarName;
     private String avatarClass;
+
+    private Capabilities capabilities;
 
     private Integer gameMoney;
 
@@ -63,6 +67,8 @@ public class Player {
         this.avatarName = avatarName;
         this.avatarClass = avatarClass;
         this.gameMoney = gameMoney;
+
+        this.capabilities = CharacterRules.createCapabilities(avatarClass);
 
         for (Item item : inventory) {
             if (!addItem(item)) {
@@ -252,7 +258,7 @@ public class Player {
     }
 
     public float getMaxCarryWeight() {
-        return CharacterRules.getMaxCarryWeight(avatarClass);
+        return capabilities.getMaxCarryWeight();
     }
 
     // ----------- Private helpers ---------------

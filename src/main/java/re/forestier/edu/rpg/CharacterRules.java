@@ -7,6 +7,8 @@ import re.forestier.edu.characters.Archer;
 import re.forestier.edu.characters.Dwarf;
 import re.forestier.edu.characters.Goblin;
 
+import re.forestier.edu.characters.Capabilities;
+
 /**
  * The class defines character abilities for each character class at each level
  * and determines the healing rules for each player based on their class.
@@ -178,13 +180,12 @@ public class CharacterRules {
         return getLevelAbilities(avatarClass, 1);
     }
 
-    static float getMaxCarryWeight(String avatarClass) {
-
+    static Capabilities createCapabilities(String avatarClass) {
         return switch (avatarClass) {
-            case "ADVENTURER" -> new Adventurer().getMaxCarryWeight();
-            case "ARCHER" -> new Archer().getMaxCarryWeight();
-            case "DWARF" -> new Dwarf().getMaxCarryWeight();
-            case "GOBLIN" -> new Goblin().getMaxCarryWeight();
+            case "ADVENTURER" -> new Adventurer();
+            case "ARCHER" -> new Archer();
+            case "DWARF" -> new Dwarf();
+            case "GOBLIN" -> new Goblin();
             default -> throw new IllegalArgumentException(
                     "Unknown avatar class: " + avatarClass);
         };
