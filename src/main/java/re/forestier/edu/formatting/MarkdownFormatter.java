@@ -1,19 +1,22 @@
-package re.forestier.edu.affichage;
+package re.forestier.edu.formatting;
 
-import re.forestier.edu.rpg.Item;
+import re.forestier.edu.items.Item;
 import re.forestier.edu.rpg.Player;
 
 /**
- * Creates a Markdown text with the player's information
- * 
+ * Formats player information as a Markdown document.
+ * Keeps Markdown formatting separate from the game rules.
+ *
  * @author Erkin Tunc Boya
  */
-public class AffichageMarkdown {
+public class MarkdownFormatter {
 
     /**
-     * @param player the chosen player
-     * @return the player's information, abilities and inventory as a String
-     *         in markdown format
+     * Builds a Markdown summary containing player information,
+     * abilities and inventory without modifying the player's state.
+     *
+     * @param player the player to display
+     * @return the player summary in Markdown format
      */
     public static String getPlayerSummary(Player player) {
         StringBuilder result = new StringBuilder();
@@ -52,6 +55,13 @@ public class AffichageMarkdown {
         return result.toString();
     }
 
+    /**
+     * Formats the player's abilities as a Markdown list
+     * while preserving their defined iteration order.
+     *
+     * @param player the player whose abilities are displayed
+     * @return the Markdown abilities section
+     */
     private static String markdownAbilities(Player player) {
         StringBuilder result = new StringBuilder();
 

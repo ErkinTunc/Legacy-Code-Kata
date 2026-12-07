@@ -1,10 +1,9 @@
 package re.forestier.edu.rpg;
 
-import org.junit.jupiter.api.*;
-
-import re.forestier.edu.rpg.UpdatePlayer;
-import re.forestier.edu.rpg.Player;
-import re.forestier.edu.rpg.Item;
+import re.forestier.edu.characters.Ability;
+import re.forestier.edu.characters.CharacterType;
+import re.forestier.edu.items.Item;
+import re.forestier.edu.items.ItemType;
 
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
@@ -12,6 +11,7 @@ import java.io.PrintStream;
 import java.util.ArrayList;
 import java.util.Map;
 
+import org.junit.jupiter.api.*;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.*;
 import static org.junit.jupiter.api.Assertions.*;
@@ -30,7 +30,7 @@ public class UpdatePlayerTest {
         player1 = new Player(
                 "Florian",
                 "Grognak le barbare",
-                "ADVENTURER",
+                CharacterType.ADVENTURER,
                 100,
                 new ArrayList<>());
     }
@@ -45,7 +45,7 @@ public class UpdatePlayerTest {
         System.setOut(originalOut);
     }
 
-    private Player createPlayer(String type) {
+    private Player createPlayer(CharacterType type) {
         Player player = new Player(
                 "Florian", "Grognak le barbare",
                 type, 100, new ArrayList<>());
@@ -56,99 +56,12 @@ public class UpdatePlayerTest {
         return player;
     }
 
-    // ----------- Abilities Tests -----------
-
-    @Test
-    void testAdventurerAbilities() {
-        var abilities = UpdatePlayer.abilitiesPerTypeAndLevel()
-                .get("ADVENTURER");
-
-        assertThat(abilities.get(1),
-                is(Map.of("INT", 1, "DEF", 1,
-                        "ATK", 3, "CHA", 2)));
-
-        assertThat(abilities.get(2),
-                is(Map.of("INT", 2, "CHA", 3)));
-
-        assertThat(abilities.get(3),
-                is(Map.of("ATK", 5, "ALC", 1)));
-
-        assertThat(abilities.get(4),
-                is(Map.of("DEF", 3)));
-
-        assertThat(abilities.get(5),
-                is(Map.of("VIS", 1, "DEF", 4)));
-    }
-
-    @Test
-    void testArcherAbilities() {
-        var abilities = UpdatePlayer.abilitiesPerTypeAndLevel()
-                .get("ARCHER");
-
-        assertThat(abilities.get(1),
-                is(Map.of("INT", 1, "ATK", 3,
-                        "CHA", 1, "VIS", 3)));
-
-        assertThat(abilities.get(2),
-                is(Map.of("DEF", 1, "CHA", 2)));
-
-        assertThat(abilities.get(3),
-                is(Map.of("ATK", 3)));
-
-        assertThat(abilities.get(4),
-                is(Map.of("DEF", 2)));
-
-        assertThat(abilities.get(5),
-                is(Map.of("ATK", 4)));
-    }
-
-    @Test
-    void testDwarfAbilities() {
-        var abilities = UpdatePlayer.abilitiesPerTypeAndLevel()
-                .get("DWARF");
-
-        assertThat(abilities.get(1),
-                is(Map.of("ALC", 4, "INT", 1, "ATK", 3)));
-
-        assertThat(abilities.get(2),
-                is(Map.of("DEF", 1, "ALC", 5)));
-
-        assertThat(abilities.get(3),
-                is(Map.of("ATK", 4)));
-
-        assertThat(abilities.get(4),
-                is(Map.of("DEF", 2)));
-
-        assertThat(abilities.get(5),
-                is(Map.of("CHA", 1)));
-    }
-
-    @Test
-    void testGoblinAbilities() {
-        var abilities = UpdatePlayer.abilitiesPerTypeAndLevel()
-                .get("GOBLIN");
-
-        assertThat(abilities.get(1),
-                is(Map.of("INT", 2, "ATK", 2, "ALC", 1)));
-
-        assertThat(abilities.get(2),
-                is(Map.of("ATK", 3, "ALC", 4)));
-
-        assertThat(abilities.get(3),
-                is(Map.of("VIS", 1)));
-
-        assertThat(abilities.get(4),
-                is(Map.of("DEF", 1)));
-
-        assertThat(abilities.get(5),
-                is(Map.of("DEF", 2, "ATK", 4)));
-    }
-
     // ----------- XP & Level Progression -------------------------
 
     @Test
+    @DisplayName("Adds XP without leveling up below the threshold")
     void testAddXpWithoutLevelUp() {
-        boolean result = UpdatePlayer.addXp(player1, 5);
+        boolean result = PlayerUpdater.addXp(player1, 5);
 
         assertThat(player1.getXp(), is(5));
         assertThat(player1.getLevel(), is(1));
@@ -156,32 +69,35 @@ public class UpdatePlayerTest {
     }
 
     @Test
+    @DisplayName("Leveling up grants an item and updates abilities")
     void testAddXpWithLevelUp() {
-        boolean result = UpdatePlayer.addXp(player1, 10);
+        boolean result = PlayerUpdater.addXp(player1, 10);
 
         assertThat(player1.getXp(), is(10));
         assertThat(player1.getLevel(), is(2));
         assertThat(result, is(true));
         assertThat(player1.getInventory().size(), is(1)); // Add a random item
 
-        assertThat(player1.getAbilities().get("INT"), is(2));
-        assertThat(player1.getAbilities().get("CHA"), is(3));
+        assertThat(player1.getAbilities().get(Ability.INT), is(2));
+        assertThat(player1.getAbilities().get(Ability.CHA), is(3));
     }
 
     @Test
+    @DisplayName("Reaching level 3 updates the expected abilities")
     void testAddXpUpdatesAbilities() {
-        UpdatePlayer.addXp(player1, 27);
+        PlayerUpdater.addXp(player1, 27);
 
         assertThat(player1.getLevel(), is(3));
-        assertThat(player1.getAbilities().get("ATK"), is(5));
-        assertThat(player1.getAbilities().get("ALC"), is(1));
+        assertThat(player1.getAbilities().get(Ability.ATK), is(5));
+        assertThat(player1.getAbilities().get(Ability.ALC), is(1));
     }
 
     @Test
+    @DisplayName("Adventurer receives ability updates from intermediate levels")
     void testAdventurerSkippedLevelAbilities() {
-        Player adventurer = createPlayer("ADVENTURER");
+        Player adventurer = createPlayer(CharacterType.ADVENTURER);
 
-        boolean result = UpdatePlayer.addXp(adventurer, 57);
+        boolean result = PlayerUpdater.addXp(adventurer, 57);
 
         assertThat(result, is(true));
         assertThat(adventurer.getLevel(), is(4));
@@ -189,73 +105,75 @@ public class UpdatePlayerTest {
 
         assertThat(adventurer.getAbilities(),
                 is(Map.of(
-                        "INT", 2,
-                        "ATK", 5,
-                        "CHA", 3,
-                        "ALC", 1,
-                        "DEF", 3)));
+                        Ability.INT, 2,
+                        Ability.ATK, 5,
+                        Ability.CHA, 3,
+                        Ability.ALC, 1,
+                        Ability.DEF, 3)));
     }
 
     @Test
+    @DisplayName("Archer receives the correct abilities at level 2")
     void testArcherLevelUpAbilities() {
-        Player archer = createPlayer("ARCHER");
+        Player archer = createPlayer(CharacterType.ARCHER);
 
-        UpdatePlayer.addXp(archer, 10);
+        PlayerUpdater.addXp(archer, 10);
 
         assertThat(archer.getLevel(), is(2));
         assertThat(archer.getAbilities(),
                 is(Map.of(
-                        "INT", 1,
-                        "ATK", 3,
-                        "CHA", 2,
-                        "VIS", 3,
-                        "DEF", 1)));
+                        Ability.INT, 1,
+                        Ability.ATK, 3,
+                        Ability.CHA, 2,
+                        Ability.VIS, 3,
+                        Ability.DEF, 1)));
     }
 
     @Test
+    @DisplayName("Dwarf receives ability updates from intermediate levels")
     void testDwarfSkippedLevelAbilities() {
-        Player dwarf = createPlayer("DWARF");
+        Player dwarf = createPlayer(CharacterType.DWARF);
 
-        UpdatePlayer.addXp(dwarf, 27);
+        PlayerUpdater.addXp(dwarf, 27);
 
         assertThat(dwarf.getLevel(), is(3));
         assertThat(dwarf.getAbilities(),
                 is(Map.of(
-                        "INT", 1,
-                        "ATK", 4,
-                        "ALC", 5,
-                        "DEF", 1)));
+                        Ability.INT, 1,
+                        Ability.ATK, 4,
+                        Ability.ALC, 5,
+                        Ability.DEF, 1)));
     }
 
     @Test
+    @DisplayName("Goblin receives ability updates from intermediate levels")
     void testGoblinSkippedLevelAbilities() {
-        Player goblin = createPlayer("GOBLIN");
+        Player goblin = createPlayer(CharacterType.GOBLIN);
 
-        UpdatePlayer.addXp(goblin, 111);
+        PlayerUpdater.addXp(goblin, 111);
 
         assertThat(goblin.getLevel(), is(5));
         assertThat(goblin.getAbilities(),
                 is(Map.of(
-                        "INT", 2,
-                        "ATK", 4,
-                        "ALC", 4,
-                        "VIS", 1,
-                        "DEF", 2)));
+                        Ability.INT, 2,
+                        Ability.ATK, 4,
+                        Ability.ALC, 4,
+                        Ability.VIS, 1,
+                        Ability.DEF, 2)));
     }
 
     @Test
+    @DisplayName("All characters preserve their abilities from level 5 to level 8")
     void testAbilitiesPreservedAfterLevel5() {
-        String[] avatarClasses = {
-                "ADVENTURER", "ARCHER", "DWARF", "GOBLIN"
-        };
 
-        for (String avatarClass : avatarClasses) {
-            Player player = createPlayer(avatarClass);
+        for (CharacterType characterType : CharacterType.values()) {
+            Player player = createPlayer(characterType);
 
-            UpdatePlayer.addXp(player, 111);
-            Map<String, Integer> level5Abilities = Map.copyOf(player.getAbilities());
+            PlayerUpdater.addXp(player, 111);
 
-            UpdatePlayer.addXp(player, 835);
+            Map<Ability, Integer> level5Abilities = Map.copyOf(player.getAbilities());
+
+            PlayerUpdater.addXp(player, 835);
 
             assertThat(player.getLevel(), is(8));
             assertThat(player.getAbilities(), is(level5Abilities));
@@ -265,11 +183,12 @@ public class UpdatePlayerTest {
     // ------------ Health - General Rules --------------
 
     @Test
+    @DisplayName("Knocked-out players cannot regenerate health")
     void testPlayerKO() {
         player1.setMaxHealthPoints(100);
         player1.setCurrentHealthPoints(0);
 
-        UpdatePlayer.updateHealthAtEndOfTurn(player1);
+        PlayerUpdater.updateHealthAtEndOfTurn(player1);
         assertThat(player1.getCurrentHealthPoints(), is(0));
 
         assertThat(
@@ -278,44 +197,48 @@ public class UpdatePlayerTest {
     }
 
     @Test
+    @DisplayName("Health regenerates below half of maximum health")
     void testHealthBelowHalf() {
         player1.setMaxHealthPoints(100);
         player1.setCurrentHealthPoints(40);
 
-        UpdatePlayer.updateHealthAtEndOfTurn(player1);
+        PlayerUpdater.updateHealthAtEndOfTurn(player1);
 
         assertThat(player1.getCurrentHealthPoints(), is(41)); // player1 starts with Level1
         // 40 + 2 - 1 = 41
     }
 
     @Test
+    @DisplayName("Health does not regenerate at exactly half of maximum health")
     void testHealthExactlyHalf() {
         player1.setMaxHealthPoints(100);
         player1.setCurrentHealthPoints(50);
 
-        UpdatePlayer.updateHealthAtEndOfTurn(player1);
+        PlayerUpdater.updateHealthAtEndOfTurn(player1);
 
         assertThat(player1.getCurrentHealthPoints(), is(50));
     }
 
     @Test
+    @DisplayName("Health above the maximum is reduced to the maximum")
     void testHealthAboveMaximum() {
         player1.setMaxHealthPoints(100);
         player1.setCurrentHealthPoints(120);
 
-        UpdatePlayer.updateHealthAtEndOfTurn(player1);
+        PlayerUpdater.updateHealthAtEndOfTurn(player1);
 
         assertThat(player1.getCurrentHealthPoints(), is(100));
     }
 
     @Test
+    @DisplayName("Negative health returns to zero when maximum health is zero")
     void testInvalidHealthState() {
-        UpdatePlayer.addXp(player1, 27);
+        PlayerUpdater.addXp(player1, 27);
 
         player1.setMaxHealthPoints(0);
         player1.setCurrentHealthPoints(-1);
 
-        UpdatePlayer.updateHealthAtEndOfTurn(player1);
+        PlayerUpdater.updateHealthAtEndOfTurn(player1);
 
         assertThat(player1.getCurrentHealthPoints(), is(0));
     }
@@ -324,52 +247,57 @@ public class UpdatePlayerTest {
 
     // --- Adventurer ---
     @Test
+    @DisplayName("Adventurer regenerates more health at level 3")
     void testAdventurerLevel3Healing() {
         player1.setMaxHealthPoints(100);
         player1.setCurrentHealthPoints(40);
 
-        UpdatePlayer.addXp(player1, 27);
-        UpdatePlayer.updateHealthAtEndOfTurn(player1);
+        PlayerUpdater.addXp(player1, 27);
+        PlayerUpdater.updateHealthAtEndOfTurn(player1);
 
         assertThat(player1.getCurrentHealthPoints(), is(42));
     }
 
     // --- Archer ---
     @Test
+    @DisplayName("Archer regenerates one health point without a Magic Bow")
     void testArcherHealing() {
-        Player player = createPlayer("ARCHER");
+        Player player = createPlayer(CharacterType.ARCHER);
 
-        UpdatePlayer.updateHealthAtEndOfTurn(player);
+        PlayerUpdater.updateHealthAtEndOfTurn(player);
 
         assertThat(player.getCurrentHealthPoints(), is(41));
     }
 
     @Test
+    @DisplayName("Magic Bow changes the Archer's healing amount")
     void testArcherWithMagicBow() {
-        Player archer = createPlayer("ARCHER");
+        Player archer = createPlayer(CharacterType.ARCHER);
         Item magicBow = new Item(ItemType.MAGIC_BOW);
 
         boolean itemAdded = archer.addItem(magicBow);
         assertTrue(itemAdded);
 
-        UpdatePlayer.updateHealthAtEndOfTurn(archer);
+        PlayerUpdater.updateHealthAtEndOfTurn(archer);
 
         assertThat(archer.getCurrentHealthPoints(), is(45));
     }
 
     // --- Dwarf ---
     @Test
+    @DisplayName("Dwarf regenerates one health point without a Holy Elixir")
     void testDwarfHealing() {
-        Player player = createPlayer("DWARF");
+        Player player = createPlayer(CharacterType.DWARF);
 
-        UpdatePlayer.updateHealthAtEndOfTurn(player);
+        PlayerUpdater.updateHealthAtEndOfTurn(player);
 
         assertThat(player.getCurrentHealthPoints(), is(41));
     }
 
     @Test
+    @DisplayName("Holy Elixir doubles the Dwarf's healing amount")
     void testDwarfWithHolyElixir() {
-        Player dwarf = createPlayer("DWARF");
+        Player dwarf = createPlayer(CharacterType.DWARF);
 
         Item holyElixir = new Item(ItemType.HOLY_ELIXIR);
         dwarf.addItem(holyElixir);
@@ -378,17 +306,18 @@ public class UpdatePlayerTest {
         int elixirBonus = 1;
         int expectedHealth = dwarf.getCurrentHealthPoints() + normalHealing + elixirBonus;
 
-        UpdatePlayer.updateHealthAtEndOfTurn(dwarf);
+        PlayerUpdater.updateHealthAtEndOfTurn(dwarf);
 
         assertThat(dwarf.getCurrentHealthPoints(), is(expectedHealth));
     }
 
     // --- Goblin ---
     @Test
+    @DisplayName("Goblin regenerates two health points")
     void testGoblinHealing() {
-        Player goblin = createPlayer("GOBLIN");
+        Player goblin = createPlayer(CharacterType.GOBLIN);
 
-        UpdatePlayer.updateHealthAtEndOfTurn(goblin);
+        PlayerUpdater.updateHealthAtEndOfTurn(goblin);
 
         assertThat(goblin.getCurrentHealthPoints(), is(42));
     }

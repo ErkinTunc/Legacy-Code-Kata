@@ -1,8 +1,8 @@
 
-package re.forestier.edu.rpg;
+package re.forestier.edu.items;
 
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import re.forestier.edu.rpg.Item;
 
 import java.util.Map;
 
@@ -15,6 +15,7 @@ public class ItemTest {
     // ----------- Item Creation Tests -----------
 
     @Test
+    @DisplayName("Item properties match its type")
     void testItemProperties() {
         Item item = new Item(ItemType.LOOKOUT_RING);
 
@@ -25,6 +26,7 @@ public class ItemTest {
     }
 
     @Test
+    @DisplayName("All known items have valid properties")
     void testKnownItemsHaveValidProperties() {
         Map<ItemType, String> expectedNames = Map.of(
                 ItemType.LOOKOUT_RING, "Lookout Ring",
@@ -47,6 +49,7 @@ public class ItemTest {
     }
 
     @Test
+    @DisplayName("Rejects item creation with a null type")
     void testItemWithNullType() {
         assertThrows(
                 IllegalArgumentException.class,

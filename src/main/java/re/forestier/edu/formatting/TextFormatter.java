@@ -1,18 +1,22 @@
-package re.forestier.edu.affichage;
+package re.forestier.edu.formatting;
 
-import re.forestier.edu.rpg.Item;
+import re.forestier.edu.items.Item;
 import re.forestier.edu.rpg.Player;
 
 /**
- * This class provides formatted player information as text
+ * Formats player information as plain text.
+ * Keeps presentation logic separate from the game rules.
  *
  * @author Erkin Tunc Boya
  */
-public class Affichage {
+public class TextFormatter {
 
     /**
-     * @param player the chosen player
-     * @return the player's information, abilities and inventory as a String
+     * Builds a plain-text summary containing player information,
+     * abilities and inventory without modifying the player's state.
+     *
+     * @param player the player to display
+     * @return the formatted player summary
      */
     public static String getPlayerSummary(Player player) {
 
@@ -44,6 +48,13 @@ public class Affichage {
         return result.toString();
     }
 
+    /**
+     * Formats the player's abilities in their defined iteration order
+     * to keep the displayed output consistent.
+     *
+     * @param player the player whose abilities are displayed
+     * @return the formatted abilities section
+     */
     private static String formatAbilities(Player player) {
         StringBuilder result = new StringBuilder("\n\nCapacités :");
 

@@ -2,21 +2,30 @@ package re.forestier.edu.rpg;
 
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.HashMap;
+import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 
+import re.forestier.edu.characters.Ability;
+import re.forestier.edu.characters.Capabilities;
+import re.forestier.edu.characters.CharacterType;
+import re.forestier.edu.items.Item;
+import re.forestier.edu.items.ItemType;
+
 /**
- * Class represents an RPG player. It stores player information, manages
- * in-game money, tracks the player's level, and contains abilities
- * and inventory.
+ * Manages the common state of an RPG player, including health,
+ * experience, money, abilities and inventory.
+ * Character-specific rules are delegated to a Capabilities
+ * strategy through composition.
  *
  * @author Erkin Tunc Boya
  */
 public class Player {
     private String playerName;
     private String avatarName;
-    private String avatarClass;
+
+    private CharacterType characterType;
+    private Capabilities capabilities;
 
     private Integer gameMoney;
 
@@ -24,7 +33,7 @@ public class Player {
     private int currentHealthPoints;
     private int xp;
 
-    private HashMap<String, Integer> abilities;
+    private Map<Ability, Integer> abilities;
     private final ArrayList<Item> inventory = new ArrayList<>();
 
     // ----------- Constants ----------------
@@ -37,32 +46,36 @@ public class Player {
     // ----------- Constructor ----------------
 
     /**
-     * Creates a player with starting values.
-     * If the avatar class is invalid, the constructor stops
-     * without initializing the player's fields.
+     * Creates a player with the initial abilities and rules
+     * of the selected character type.
+     * The starting inventory must respect the carrying capacity.
      *
-     * @param playerName  The player's real name
-     * @param avatarName  The in-game character name
-     * @param avatarClass The avatar class name
-     * @param gameMoney   The starting in-game money
-     * @param inventory   The starting in-game inventory
+     * @param playerName    the player's real name
+     * @param avatarName    the character's in-game name
+     * @param characterType the selected character type
+     * @param gameMoney     the starting amount of money
+     * @param inventory     the starting inventory
+     * @throws IllegalArgumentException if the character type is null
+     *                                  or the starting inventory exceeds the
+     *                                  carrying capacity
      */
     public Player(
             String playerName,
             String avatarName,
-            String avatarClass,
+            CharacterType characterType,
             int gameMoney,
             ArrayList<Item> inventory) {
 
-        // TODO : soit enum - soit une heritahe avec 4 classe
-        if (avatarClass == null || !CharacterRules.isValidAvatarClass(avatarClass)) {
-            throw new IllegalArgumentException("Unknown avatar class: " + avatarClass);
+        if (characterType == null) {
+            throw new IllegalArgumentException("Character type cannot be null");
         }
 
+        this.characterType = characterType;
         this.playerName = playerName;
         this.avatarName = avatarName;
-        this.avatarClass = avatarClass;
         this.gameMoney = gameMoney;
+
+        this.capabilities = characterType.createCapabilities();
 
         for (Item item : inventory) {
             if (!addItem(item)) {
@@ -70,7 +83,8 @@ public class Player {
             }
         }
 
-        this.abilities = CharacterRules.getInitialAbilities(avatarClass);
+        this.abilities = new EnumMap<>(Ability.class);
+        this.abilities.putAll(capabilities.getAbilitiesForLevel(1));
     }
 
     // ----------- Public Methods ----------------
@@ -78,11 +92,11 @@ public class Player {
     // --- GameMoney Methods ---
 
     /**
-     * The player's balance cannot become negative.
+     * Removes money without allowing the balance to become negative.
      *
      * @param amount the amount of money to remove
-     * @throws IllegalArgumentException if the amount exceeds the player's current
-     *                                  balance
+     * @throws IllegalArgumentException if the amount exceeds
+     *                                  the player's current balance
      */
     public void removeGameMoney(int amount) throws IllegalArgumentException {
         if (gameMoney - amount < 0) {
@@ -99,7 +113,8 @@ public class Player {
     // --- Item Methods ---
 
     /**
-     * Adds an item if there is enough space in the inventory
+     * Adds an item only if the total inventory weight
+     * remains within the character's carrying capacity.
      *
      * @param item the item to add
      * @return true if the item was added, false otherwise
@@ -119,6 +134,13 @@ public class Player {
         return true;
     }
 
+    /**
+     * Checks whether the inventory contains an item of the given type,
+     * regardless of the item's individual instance.
+     *
+     * @param type the item type to search for
+     * @return true if an item of that type is present
+     */
     public boolean hasItem(ItemType type) {
         for (Item item : inventory) {
             if (item.getType() == type) {
@@ -130,7 +152,8 @@ public class Player {
     }
 
     /**
-     * Sells an item and adds its value to the player's money
+     * Removes an item from the inventory and adds its value
+     * to the player's balance only if the item is owned.
      *
      * @param item the item to sell
      * @return true if the item was sold, false otherwise
@@ -163,8 +186,14 @@ public class Player {
 
     // --- Ability Methods ---
 
-    void updateAbilities(Map<String, Integer> newAbilities) {
-        abilities.putAll(newAbilities);
+    /**
+     * Applies the ability updates defined for the given level.
+     * Abilities not included in the update keep their current values.
+     *
+     * @param level the level whose ability updates are applied
+     */
+    void updateAbilitiesForLevel(int level) {
+        abilities.putAll(capabilities.getAbilitiesForLevel(level));
     }
 
     // ---------- Setters -----------------
@@ -187,8 +216,8 @@ public class Player {
         return avatarName;
     }
 
-    public String getAvatarClass() {
-        return avatarClass;
+    public CharacterType getCharacterType() {
+        return characterType;
     }
 
     // --- GameMoney Methods ---
@@ -207,6 +236,14 @@ public class Player {
         return currentHealthPoints;
     }
 
+    /**
+     * Applies character-specific healing while keeping
+     * health state management inside Player.
+     */
+    void regenerateHealth() {
+        addHealthPoints(capabilities.calculateHealing(this));
+    }
+
     // --- XP Level Methods ---
 
     public int getXp() {
@@ -214,9 +251,10 @@ public class Player {
     }
 
     /**
-     * Gives us the level that the player is on using XP.
+     * Determines the player's level based on accumulated experience
+     * and the experience thresholds for each level.
      *
-     * @return the current level based on XP, up to a predefined maximum value
+     * @return the current level, limited to MAX_LEVEL
      */
     public int getLevel() {
         for (int level = 2; level <= MAX_LEVEL; level++) {
@@ -232,18 +270,19 @@ public class Player {
 
     /**
      * Prevents external modification of abilities without copying the map.
-     * Keeps the existing iteration order used by the display.
+     * Iteration follows the order defined by the Ability enum.
      *
      * @return an unmodifiable view of the player's abilities
      */
-    public Map<String, Integer> getAbilities() {
+    public Map<Ability, Integer> getAbilities() {
         return Collections.unmodifiableMap(abilities);
     }
 
     // --- Inventory Methods ---
 
     /**
-     * Returns a copy of the inventory to prevent external changes
+     * Returns a copy of the inventory to protect the player's
+     * internal inventory from external modifications.
      *
      * @return an unmodifiable list of items
      */
@@ -252,18 +291,18 @@ public class Player {
     }
 
     public float getMaxCarryWeight() {
-        return CharacterRules.getMaxCarryWeight(avatarClass);
+        return capabilities.getMaxCarryWeight();
     }
 
     // ----------- Private helpers ---------------
 
     /**
-     * Calculates the total XP required to reach a given level.
-     * Each level depends on the XP required for the previous level.
-     * Integer division is used to preserve the original progression rules.
-     * 
+     * Calculates the total experience required to reach a given level.
+     * Each threshold depends on the threshold of the previous level.
+     * Integer division preserves the original progression rules.
+     *
      * @param level the target level
-     * @return the XP required to reach that level
+     * @return the total experience required to reach that level
      */
     private static int calculateXpThreshold(int level) {
         // XP threshold formula (integer division):

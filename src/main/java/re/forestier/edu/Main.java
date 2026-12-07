@@ -1,30 +1,70 @@
 package re.forestier.edu;
 
-import re.forestier.edu.rpg.UpdatePlayer;
-import re.forestier.edu.affichage.Affichage;
-import re.forestier.edu.rpg.Player;
-
 import java.util.ArrayList;
+import java.util.Scanner;
 
+import re.forestier.edu.characters.CharacterType;
+import re.forestier.edu.formatting.TextFormatter;
+import re.forestier.edu.formatting.MarkdownFormatter;
+import re.forestier.edu.rpg.Player;
+import re.forestier.edu.rpg.PlayerUpdater;
+
+/**
+ * Demonstrates player progression and the available display formats.
+ */
 public class Main {
+
+    private static final int STARTING_MONEY = 200;
+    private static final int XP_REWARD = 20;
+
     public static void main(String[] args) {
 
-        Player firstPlayer = new Player(
+        Player player = new Player(
                 "Florian",
                 "Ruzberg de Rivehaute",
-                "DWARF",
-                200,
+                CharacterType.DWARF,
+                STARTING_MONEY,
                 new ArrayList<>());
 
-        firstPlayer.addGameMoney(400);
+        try (Scanner scanner = new Scanner(System.in)) {
 
-        UpdatePlayer.addXp(firstPlayer, 15);
-        System.out.println(Affichage.getPlayerSummary(firstPlayer));
+            while (true) {
 
-        System.out.println("------------------");
+                displayMenu();
 
-        UpdatePlayer.addXp(firstPlayer, 20);
-        System.out.println(Affichage.getPlayerSummary(firstPlayer));
+                if (!scanner.hasNextLine()) {
+                    return;
+                }
+
+                switch (scanner.nextLine().trim()) {
+
+                    case "1" -> {
+                        PlayerUpdater.addXp(player, XP_REWARD);
+                        System.out.println("You gained 20 XP!");
+                    }
+
+                    case "2" -> System.out.println(
+                            TextFormatter.getPlayerSummary(player));
+
+                    case "3" -> System.out.println(
+                            MarkdownFormatter.getPlayerSummary(player));
+
+                    case "0" -> {
+                        return;
+                    }
+
+                    default -> System.out.println("Invalid option.");
+                }
+            }
+        }
     }
 
+    private static void displayMenu() {
+        System.out.println("\n===== RPG MENU =====");
+        System.out.println("1. Gain XP");
+        System.out.println("2. Display Text");
+        System.out.println("3. Display Markdown");
+        System.out.println("0. Exit");
+        System.out.print("Choice: ");
+    }
 }
