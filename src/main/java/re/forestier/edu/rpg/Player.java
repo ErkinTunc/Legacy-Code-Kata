@@ -50,24 +50,27 @@ public class Player {
      * of the selected character type.
      * The starting inventory must respect the carrying capacity.
      *
-     * @param playerName  the player's real name
-     * @param avatarName  the character's in-game name
-     * @param avatarClass the character type name
-     * @param gameMoney   the starting amount of money
-     * @param inventory   the starting inventory
-     * @throws IllegalArgumentException if the character type is invalid
+     * @param playerName    the player's real name
+     * @param avatarName    the character's in-game name
+     * @param characterType the selected character type
+     * @param gameMoney     the starting amount of money
+     * @param inventory     the starting inventory
+     * @throws IllegalArgumentException if the character type is null
      *                                  or the starting inventory exceeds the
      *                                  carrying capacity
      */
     public Player(
             String playerName,
             String avatarName,
-            String avatarClass,
+            CharacterType characterType,
             int gameMoney,
             ArrayList<Item> inventory) {
 
-        this.characterType = CharacterType.fromName(avatarClass);
+        if (characterType == null) {
+            throw new IllegalArgumentException("Character type cannot be null");
+        }
 
+        this.characterType = characterType;
         this.playerName = playerName;
         this.avatarName = avatarName;
         this.gameMoney = gameMoney;
@@ -76,8 +79,7 @@ public class Player {
 
         for (Item item : inventory) {
             if (!addItem(item)) {
-                throw new IllegalArgumentException(
-                        "Starting inventory exceeds carry capacity");
+                throw new IllegalArgumentException("Starting inventory exceeds carry capacity");
             }
         }
 
@@ -214,15 +216,9 @@ public class Player {
         return avatarName;
     }
 
-    /**
-     * Preserves the existing String-based API while character types
-     * are represented internally by an enum.
-     *
-     * @return the character type name
-     */
-    public String getAvatarClass() {
-        return characterType.name();
-    } // TODO: Turn into the right return type
+    public CharacterType getCharacterType() {
+        return characterType;
+    }
 
     // --- GameMoney Methods ---
 

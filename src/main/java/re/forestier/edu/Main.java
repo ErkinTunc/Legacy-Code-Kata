@@ -2,6 +2,7 @@ package re.forestier.edu;
 
 import re.forestier.edu.rpg.UpdatePlayer;
 import re.forestier.edu.affichage.Affichage;
+import re.forestier.edu.characters.CharacterType;
 import re.forestier.edu.rpg.Player;
 
 import java.util.ArrayList;
@@ -22,7 +23,7 @@ public class Main {
         Player firstPlayer = new Player(
                 "Florian",
                 "Ruzberg de Rivehaute",
-                "DWARF",
+                CharacterType.DWARF,
                 200,
                 new ArrayList<>());
 

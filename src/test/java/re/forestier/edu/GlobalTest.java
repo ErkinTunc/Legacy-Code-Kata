@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 import re.forestier.edu.rpg.Player;
 import re.forestier.edu.rpg.UpdatePlayer;
 import re.forestier.edu.affichage.Affichage;
+import re.forestier.edu.characters.CharacterType;
 import re.forestier.edu.items.Item;
 
 import java.util.ArrayList;
@@ -22,7 +23,7 @@ public class GlobalTest {
         player1 = new Player(
                 "Florian",
                 "Gnognak le Barbare",
-                "ADVENTURER",
+                CharacterType.ADVENTURER,
                 200,
                 new ArrayList<>());
     }

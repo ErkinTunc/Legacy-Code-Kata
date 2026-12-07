@@ -5,6 +5,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import re.forestier.edu.affichage.AffichageMarkdown;
+import re.forestier.edu.characters.CharacterType;
 import re.forestier.edu.items.Item;
 import re.forestier.edu.items.ItemType;
 import re.forestier.edu.rpg.Player;
@@ -22,7 +23,7 @@ public class AffichageMarkdownTest {
         player1 = new Player(
                 "Florian",
                 "Grognak le barbare",
-                "ADVENTURER",
+                CharacterType.ADVENTURER,
                 100,
                 new ArrayList<>());
     }

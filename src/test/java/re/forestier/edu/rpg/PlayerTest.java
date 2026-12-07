@@ -6,6 +6,7 @@ import re.forestier.edu.rpg.UpdatePlayer;
 import re.forestier.edu.items.Item;
 import re.forestier.edu.items.ItemType;
 import re.forestier.edu.rpg.Player;
+import re.forestier.edu.characters.CharacterType;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.hamcrest.MatcherAssert.assertThat;
@@ -19,14 +20,14 @@ public class PlayerTest {
 
     @BeforeEach
     void setUp() {
-        player1 = createPlayer("ADVENTURER");
+        player1 = createPlayer(CharacterType.ADVENTURER);
     }
 
-    private Player createPlayer(String avatarClass) {
+    private Player createPlayer(CharacterType characterType) {
         return new Player(
                 "Florian",
                 "Grognak le barbare",
-                avatarClass,
+                characterType,
                 100,
                 new ArrayList<>());
     }
@@ -44,7 +45,7 @@ public class PlayerTest {
 
     @Test
     void testAvatarClass() {
-        assertThat(player1.getAvatarClass(), is("ADVENTURER"));
+        assertThat(player1.getCharacterType(), is(CharacterType.ADVENTURER));
     }
 
     @Test
@@ -61,7 +62,14 @@ public class PlayerTest {
     void testInvalidAvatarClass() {
         assertThrows(
                 IllegalArgumentException.class,
-                () -> createPlayer("MAGE"));
+                () -> CharacterType.fromName("MAGE"));
+    }
+
+    @Test
+    void testNullCharacterType() {
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> createPlayer(null));
     }
 
     @Test
@@ -77,7 +85,7 @@ public class PlayerTest {
                 () -> new Player(
                         "Florian",
                         "Hero",
-                        "DWARF", // Max-Weight: 8.0kg
+                        CharacterType.DWARF, // Max weight: 8.0 kg
                         100,
                         items));
     }
@@ -88,7 +96,7 @@ public class PlayerTest {
         items.add(new Item(ItemType.LOOKOUT_RING));
 
         Player player = new Player(
-                "Florian", "Hero", "ADVENTURER", 100, items);
+                "Florian", "Hero", CharacterType.ADVENTURER, 100, items);
 
         assertTrue(player.hasItem(ItemType.LOOKOUT_RING));
     }
@@ -105,7 +113,7 @@ public class PlayerTest {
 
     @Test
     void testAddItemAtExactCapacity() {
-        Player archer = createPlayer("ARCHER");
+        Player archer = createPlayer(CharacterType.ARCHER);
 
         for (int i = 0; i < 10; i++) {
             assertTrue(archer.addItem(new Item(ItemType.MAGIC_BOW)));
@@ -117,7 +125,7 @@ public class PlayerTest {
 
     @Test
     void testRejectItemOverCapacity() {
-        Player dwarf = createPlayer("DWARF");
+        Player dwarf = createPlayer(CharacterType.DWARF);
         Item staff = new Item(ItemType.RUNE_STAFF_OF_CURSE);
 
         assertTrue(dwarf.addItem(staff));
@@ -147,7 +155,7 @@ public class PlayerTest {
         ArrayList<Item> startingItems = new ArrayList<>();
 
         Player player = new Player(
-                "Florian", "Hero", "ADVENTURER", 100, startingItems);
+                "Florian", "Hero", CharacterType.ADVENTURER, 100, startingItems);
 
         startingItems.add(new Item(ItemType.MAGIC_BOW));
 
@@ -215,7 +223,7 @@ public class PlayerTest {
 
     @Test
     void testDefaultCarryCapacity() {
-        Player archer = createPlayer("ARCHER");
+        Player archer = createPlayer(CharacterType.ARCHER);
 
         assertThat(player1.getMaxCarryWeight(), is(10.0f));
         assertThat(archer.getMaxCarryWeight(), is(10.0f));
@@ -223,8 +231,8 @@ public class PlayerTest {
 
     @Test
     void testClassSpecificCarryCapacity() {
-        Player dwarf = createPlayer("DWARF");
-        Player goblin = createPlayer("GOBLIN");
+        Player dwarf = createPlayer(CharacterType.DWARF);
+        Player goblin = createPlayer(CharacterType.GOBLIN);
 
         assertThat(dwarf.getMaxCarryWeight(), is(8.0f));
         assertThat(goblin.getMaxCarryWeight(), is(12.0f));

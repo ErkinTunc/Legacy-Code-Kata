@@ -7,6 +7,7 @@ import re.forestier.edu.characters.Ability;
 import re.forestier.edu.characters.Adventurer;
 import re.forestier.edu.characters.Archer;
 import re.forestier.edu.characters.Capabilities;
+import re.forestier.edu.characters.CharacterType;
 import re.forestier.edu.characters.Dwarf;
 import re.forestier.edu.characters.Goblin;
 import re.forestier.edu.items.Item;
@@ -37,7 +38,7 @@ public class UpdatePlayerTest {
         player1 = new Player(
                 "Florian",
                 "Grognak le barbare",
-                "ADVENTURER",
+                CharacterType.ADVENTURER,
                 100,
                 new ArrayList<>());
     }
@@ -52,7 +53,7 @@ public class UpdatePlayerTest {
         System.setOut(originalOut);
     }
 
-    private Player createPlayer(String type) {
+    private Player createPlayer(CharacterType type) {
         Player player = new Player(
                 "Florian", "Grognak le barbare",
                 type, 100, new ArrayList<>());
@@ -162,7 +163,7 @@ public class UpdatePlayerTest {
 
     @Test
     void testAdventurerSkippedLevelAbilities() {
-        Player adventurer = createPlayer("ADVENTURER");
+        Player adventurer = createPlayer(CharacterType.ADVENTURER);
 
         boolean result = UpdatePlayer.addXp(adventurer, 57);
 
@@ -181,7 +182,7 @@ public class UpdatePlayerTest {
 
     @Test
     void testArcherLevelUpAbilities() {
-        Player archer = createPlayer("ARCHER");
+        Player archer = createPlayer(CharacterType.ARCHER);
 
         UpdatePlayer.addXp(archer, 10);
 
@@ -197,7 +198,7 @@ public class UpdatePlayerTest {
 
     @Test
     void testDwarfSkippedLevelAbilities() {
-        Player dwarf = createPlayer("DWARF");
+        Player dwarf = createPlayer(CharacterType.DWARF);
 
         UpdatePlayer.addXp(dwarf, 27);
 
@@ -212,7 +213,7 @@ public class UpdatePlayerTest {
 
     @Test
     void testGoblinSkippedLevelAbilities() {
-        Player goblin = createPlayer("GOBLIN");
+        Player goblin = createPlayer(CharacterType.GOBLIN);
 
         UpdatePlayer.addXp(goblin, 111);
 
@@ -228,12 +229,9 @@ public class UpdatePlayerTest {
 
     @Test
     void testAbilitiesPreservedAfterLevel5() {
-        String[] avatarClasses = {
-                "ADVENTURER", "ARCHER", "DWARF", "GOBLIN"
-        };
 
-        for (String avatarClass : avatarClasses) {
-            Player player = createPlayer(avatarClass);
+        for (CharacterType characterType : CharacterType.values()) {
+            Player player = createPlayer(characterType);
 
             UpdatePlayer.addXp(player, 111);
 
@@ -321,7 +319,7 @@ public class UpdatePlayerTest {
     // --- Archer ---
     @Test
     void testArcherHealing() {
-        Player player = createPlayer("ARCHER");
+        Player player = createPlayer(CharacterType.ARCHER);
 
         UpdatePlayer.updateHealthAtEndOfTurn(player);
 
@@ -330,7 +328,7 @@ public class UpdatePlayerTest {
 
     @Test
     void testArcherWithMagicBow() {
-        Player archer = createPlayer("ARCHER");
+        Player archer = createPlayer(CharacterType.ARCHER);
         Item magicBow = new Item(ItemType.MAGIC_BOW);
 
         boolean itemAdded = archer.addItem(magicBow);
@@ -344,7 +342,7 @@ public class UpdatePlayerTest {
     // --- Dwarf ---
     @Test
     void testDwarfHealing() {
-        Player player = createPlayer("DWARF");
+        Player player = createPlayer(CharacterType.DWARF);
 
         UpdatePlayer.updateHealthAtEndOfTurn(player);
 
@@ -353,7 +351,7 @@ public class UpdatePlayerTest {
 
     @Test
     void testDwarfWithHolyElixir() {
-        Player dwarf = createPlayer("DWARF");
+        Player dwarf = createPlayer(CharacterType.DWARF);
 
         Item holyElixir = new Item(ItemType.HOLY_ELIXIR);
         dwarf.addItem(holyElixir);
@@ -370,7 +368,7 @@ public class UpdatePlayerTest {
     // --- Goblin ---
     @Test
     void testGoblinHealing() {
-        Player goblin = createPlayer("GOBLIN");
+        Player goblin = createPlayer(CharacterType.GOBLIN);
 
         UpdatePlayer.updateHealthAtEndOfTurn(goblin);
 
