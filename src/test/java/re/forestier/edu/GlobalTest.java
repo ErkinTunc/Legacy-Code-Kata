@@ -2,6 +2,7 @@
 package re.forestier.edu;
 
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import re.forestier.edu.rpg.Player;
@@ -31,6 +32,7 @@ public class GlobalTest {
     // ----------- Golden Master Test -----------
 
     @Test
+    @DisplayName("Player summary matches the Golden Master")
     void testAffichageBase() {
         UpdatePlayer.addXp(player1, 20);
 

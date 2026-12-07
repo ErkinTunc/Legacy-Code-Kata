@@ -31,6 +31,7 @@ public class AffichageTest {
     // ----------- Player Information -----------
 
     @Test
+    @DisplayName("Displays the player and avatar names")
     void testPlayerInformation() {
         String result = Affichage.getPlayerSummary(player1);
 
@@ -41,6 +42,7 @@ public class AffichageTest {
     // ----------- Level and XP -----------
 
     @Test
+    @DisplayName("Displays the current level and total experience")
     void testLevelAndXp() {
         UpdatePlayer.addXp(player1, 5);
 
@@ -53,6 +55,7 @@ public class AffichageTest {
     // ----------- Abilities -----------
 
     @Test
+    @DisplayName("Displays the player's abilities and their values")
     void testAbilities() {
         String result = Affichage.getPlayerSummary(player1);
 
@@ -66,6 +69,7 @@ public class AffichageTest {
     // ----------- Empty Inventory -----------
 
     @Test
+    @DisplayName("Displays an empty inventory section")
     void testEmptyInventory() {
         String result = Affichage.getPlayerSummary(player1);
 
@@ -75,6 +79,7 @@ public class AffichageTest {
     // ----------- Inventory With Items -----------
 
     @Test
+    @DisplayName("Displays items present in the inventory")
     void testInventoryWithItems() {
         player1.addItem(new Item(ItemType.MAGIC_BOW));
         player1.addItem(new Item(ItemType.HOLY_ELIXIR));
