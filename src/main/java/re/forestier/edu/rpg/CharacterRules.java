@@ -16,7 +16,6 @@ public class CharacterRules {
     private static final int MAGIC_BOW_HEAL_DIVISOR = 8;
 
     private static final float DWARF_MAX_CARRY_WEIGHT = 8.0f;
-    private static final float GOBLIN_MAX_CARRY_WEIGHT = 12.0f;
     private static final float DEFAULT_MAX_CARRY_WEIGHT = 10.0f;
 
     // ---------------- Ability definitions ----------------------
@@ -185,7 +184,7 @@ public class CharacterRules {
 
         return switch (avatarClass) {
             case "DWARF" -> DWARF_MAX_CARRY_WEIGHT;
-            case "GOBLIN" -> GOBLIN_MAX_CARRY_WEIGHT;
+            case "GOBLIN" -> new Goblin().getMaxCarryWeight();
             default -> DEFAULT_MAX_CARRY_WEIGHT;
         };
     }
